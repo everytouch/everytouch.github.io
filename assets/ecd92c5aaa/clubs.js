@@ -1,6 +1,6 @@
 // Names, colors and web addresses. No page code here, so the website and the page builder can both use it.
 export const SITE = 'Every Touch';
-export const AUTHOR = ''; // put your name here and it shows in the footer of every page
+export const AUTHOR = 'Leo Bertolucci'; // shows in the footer of every page
 // code, main color, second color, shirt pattern, and a line color that shows up on white (if the main one doesn't)
 export const CLUBS = {
   Arsenal: ['ARS', '#db0007', '#ffffff', 'sleeves'], 'Aston Villa': ['AVL', '#670e36', '#95bfe5', 'sleeves'], Bournemouth: ['BOU', '#b50e12', '#111111', 'stripes'], Chelsea: ['CHE', '#034694', '#034694', ''],
