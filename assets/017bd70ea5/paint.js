@@ -49,7 +49,7 @@ export function createPaint(film, size) {
 
   // ---------- The four pictures ----------
   const place = (p, f) => { const last = p.v.length - 1, g = Math.max(0, Math.min(last, f)), i = Math.floor(g), j = Math.min(last, i + 1), k = g - i; return [0, 1].map((n) => (p.pos[i * 2 + n] + (p.pos[j * 2 + n] - p.pos[i * 2 + n]) * k) / 10); };
-  const speed = (p, f) => (p.v[Math.max(0, Math.min(p.v.length - 1, Math.round(f)))] / 10) * 3.6;
+  const speed = (p, f) => (p.v[Math.max(0, Math.min(p.v.length - 1, Math.floor(f)))] / 10) * 3.6; // the same step as the panel beside the film
   const DRAW = {
     run({ me, people, f, fps }, say) {
       const here = place(me, f), first = Math.max(0, Math.ceil(f - TRAIL * fps)), steps = [...Array.from({ length: Math.max(0, Math.ceil(f) - first) }, (_, i) => first + i), f];
