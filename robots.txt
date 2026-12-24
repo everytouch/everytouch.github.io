@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lockedinlarper13.github.io/sitemap.xml
+Sitemap: https://everytouch.github.io/sitemap.xml
