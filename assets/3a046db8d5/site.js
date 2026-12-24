@@ -15,6 +15,9 @@ export const param = (k) => new URLSearchParams(location.search).get(k);
 const withParams = (values) => { const u = new URL(location.href); for (const k in values) values[k] || values[k] === 0 ? u.searchParams.set(k, values[k]) : u.searchParams.delete(k); return u; };
 export const setParams = (values) => history.replaceState(null, '', withParams(values));
 export function statOptions(select, stats) { for (const g of new Set(stats.map((s) => s.group))) select.append(h('optgroup', { label: g }, ...stats.filter((s) => s.group === g).map((s) => new Option(s.label, s.key)))); }
+/** The visitor's own club, kept only in their browser. */
+export const myClub = () => { try { const t = localStorage.getItem('myclub'); return CLUBS[t] ? t : null; } catch { return null; } };
+export const setMyClub = (name) => { try { if (name) localStorage.setItem('myclub', name); else localStorage.removeItem('myclub'); } catch { /* private windows may not keep it */ } };
 /** Shown when the numbers do not arrive, for example when the connection drops. */
 export const sorry = (where) => where.replaceChildren(h('p', { className: 'problem', role: 'alert' }, 'The match data did not load. Check your connection, then ', h('button', { onclick: () => location.reload() }, 'try again'), '.'));
 /** Copies a link that opens this page looking the same way. */
@@ -26,6 +29,11 @@ export async function copyLink(button, values) {
 
 // Lists that open another page.
 for (const s of document.querySelectorAll('select[data-go]')) s.onchange = () => { location.href = s.value; };
+// On a club's page: keep this club for the home page, or let it go.
+for (const b of document.querySelectorAll('[data-myclub]')) {
+  const tell = () => { const mine = myClub() === b.dataset.myclub; b.textContent = mine ? 'This is your club' : 'Make this your club'; b.setAttribute('aria-pressed', mine); }; tell(); b.hidden = false;
+  b.onclick = () => { setMyClub(myClub() === b.dataset.myclub ? null : b.dataset.myclub); tell(); };
+}
 // Pages split into views: one shows at a time, and the address remembers which. A view can belong to a group, which shares a tab and has its own row of choices.
 const views = [...document.querySelectorAll('[data-view]')];
 function openView() {
