@@ -1,11 +1,12 @@
-// University matches: the film with a box on every player. Click a box to see that player's numbers and heatmap as the match runs.
+// University matches: the film with a box on every player and graphics on the grass. Click a box to follow that player.
 import { $, h, param, setParams, getJSON, sorry } from './site.js';
 import { createPitch, el } from './pitch.js';
 import { heatGrid } from './engine.js';
+import { createPaint } from './paint.js';
 const film = $('film'), stage = $('stage'), boxes = $('boxes'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RUN = 15, FAST = 20; // km/h
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, metres = (m) => `${Math.round(m).toLocaleString('en-US')} m`;
-let d, people = [], chosen = null, wide = false, zoom = 1.35, shown = true, scale = 1, left = 0, top = 0, map, dots, heatKey = '';
+let d, people = [], chosen = null, wide = false, zoom = 1.35, shown = true, scale = 1, left = 0, top = 0, map, dots, heatKey = '', paint = null, picture = 'run', said = '';
 
 /** Adds up a player's running, one keyframe at a time, so any moment can be looked up at once. */
 function prepare(p, fps) {
@@ -41,6 +42,7 @@ function draw(t = time()) {
     b.style.transform = `translate(${sx.toFixed(1)}px,${((by - top) * scale).toFixed(1)}px)`; b.style.width = `${(bw * scale).toFixed(1)}px`; b.style.height = `${(bh * scale).toFixed(1)}px`;
     dots.get(p.id).setAttribute('transform', `translate(${((at(p.pos, f, 0, 2) / 10) * (120 / 105)).toFixed(2)} ${(80 - (at(p.pos, f, 1, 2) / 10) * (80 / 68)).toFixed(2)})`);
   }
+  if (me) { const words = paint.draw(picture, { me, people, f, fps: d.fps, teams: d.teams, left, top, scale, width: stage.clientWidth, height: stage.clientHeight }), key = `${picture}|${chosen}|${Math.floor(t * 2)}`; if (key !== said) { said = key; $('paintNote').textContent = words; } }
   $('seek').value = t; $('now').textContent = `${clock(t)} / ${clock(d.seconds)}`;
   if (me) numbers(me, i, t);
 }
@@ -70,15 +72,17 @@ async function open(id) {
     p.node = h('button', { type: 'button', className: 'mark', title: p.name, onclick: () => pick(p.id) }, h('span', {}, p.number ? String(p.number) : p.keeper ? 'GK' : p.name.slice(-1))); p.node.style.setProperty('--shirt', d.teams[p.team].colour); p.node.setAttribute('aria-label', p.name); boxes.append(p.node);
     const g = el('g', { class: 'spot' }, map.svg); el('circle', { r: 1.9, fill: d.teams[p.team].colour }, g); dots.set(p.id, g);
   }
+  paint ??= createPaint(film, d.size); said = '';
   film.poster = ''; film.src = `/video/${id}.mp4`; $('seek').max = d.seconds; for (const a of document.querySelectorAll('[data-clip]')) a.dataset.clip === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
   $('clipTitle').textContent = `Running so far, ${d.teams[0].name} v ${d.teams[1].name}`; setParams({ match: id === $('viewer').dataset.first ? '' : id });
   const want = Number(param('player')); measure(); pick(people.some((p) => p.id === want) ? want : people.find((p) => p.number)?.id ?? 1, true);
 }
-film.onloadedmetadata = () => { film.playbackRate = Number($('speedPick').value); measure(); draw(0); }; film.onplay = () => { $('play').textContent = 'Pause'; loop(); }; film.onpause = () => { $('play').textContent = 'Play'; }; film.onseeked = () => { draw(); table(from); };
+film.onloadedmetadata = () => { film.playbackRate = Number($('speedPick').value); measure(); draw(0); }; film.onloadeddata = () => draw(); film.onplay = () => { $('play').textContent = 'Pause'; loop(); }; film.onpause = () => { $('play').textContent = 'Play'; }; film.onseeked = () => { draw(); table(from); };
 const toggle = () => (film.paused ? film.play().catch(() => {}) : film.pause());
 $('play').onclick = toggle; film.onclick = toggle; $('seek').oninput = () => { film.currentTime = Number($('seek').value); };
 $('speedPick').onchange = () => { film.playbackRate = Number($('speedPick').value); };
 for (const r of document.querySelectorAll('[name=view]')) r.onchange = () => { zoom = Number(r.value) || 1; wide = r.value === '0'; $('viewer').classList.toggle('wide', wide); measure(); draw(); };
+for (const r of document.querySelectorAll('[name=paint]')) { r.onchange = () => { picture = r.value; setParams({ paint: picture === 'run' ? '' : picture }); draw(); }; if (r.value === param('paint')) { r.checked = true; picture = r.value; } }
 $('showBoxes').onclick = () => { shown = !shown; boxes.classList.toggle('plain', !shown); $('showBoxes').setAttribute('aria-pressed', shown); };
 $('running').onclick = (e) => { const id = e.target.closest('[data-id]')?.dataset.id; if (id) pick(Number(id)); };
 for (const a of document.querySelectorAll('[data-clip]')) a.onclick = (e) => { e.preventDefault(); setParams({ player: '' }); open(a.dataset.clip); $('viewer').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
