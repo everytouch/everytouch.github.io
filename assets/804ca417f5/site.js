@@ -1,0 +1,75 @@
+// Runs on every page: the search box, plus small helpers the other scripts share.
+import { CLUBS, LEAGUES, clubURL, plain, playerURL, seasonURL, shirtSVG, unpackLeague, years } from './clubs.js';
+import { clubTag, esc } from './views.js';
+export * from './clubs.js';
+export { show } from './views.js';
+
+export const $ = (id) => document.getElementById(id);
+export function h(tag, props = {}, ...children) { const n = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in n ? (n[k] = v) : n.setAttribute(k, v); n.append(...children); return n; }
+const made = (html) => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstChild; };
+export const shirt = (name, size) => made(shirtSVG(name, size)), club = (name, size) => made(clubTag(name, size));
+export const getJSON = async (path) => { const r = await fetch(new URL(path, import.meta.url)); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); };
+const leagues = {}; /** A league's results in every season. */
+export const loadLeague = (league) => (leagues[league] ??= getJSON(`data/leagues/${league}.json`).then(unpackLeague).catch((e) => { delete leagues[league]; throw e; }));
+export const param = (k) => new URLSearchParams(location.search).get(k);
+const withParams = (values) => { const u = new URL(location.href); for (const k in values) values[k] || values[k] === 0 ? u.searchParams.set(k, values[k]) : u.searchParams.delete(k); return u; };
+export const setParams = (values) => history.replaceState(null, '', withParams(values));
+export function statOptions(select, stats) { for (const g of new Set(stats.map((s) => s.group))) select.append(h('optgroup', { label: g }, ...stats.filter((s) => s.group === g).map((s) => new Option(s.label, s.key)))); }
+/** The visitor's own club, kept only in their browser. */
+export const myClub = () => { try { const t = localStorage.getItem('myclub'); return CLUBS[t] ? t : null; } catch { return null; } };
+export const setMyClub = (name) => { try { if (name) localStorage.setItem('myclub', name); else localStorage.removeItem('myclub'); } catch { /* private windows may not keep it */ } };
+/** Shown when the numbers do not arrive, for example when the connection drops. */
+export const sorry = (where) => where.replaceChildren(h('p', { className: 'problem', role: 'alert' }, 'The match data did not load. Check your connection, then ', h('button', { onclick: () => location.reload() }, 'try again'), '.'));
+/** Copies a link that opens this page looking the same way. */
+export async function copyLink(button, values) {
+  const link = String(withParams(values)), label = button.dataset.label ??= button.textContent;
+  try { await navigator.clipboard.writeText(link); button.textContent = 'Link copied'; } catch { prompt('Copy this link', link); return; }
+  setTimeout(() => { button.textContent = label; }, 2000);
+}
+
+// Lists that open another page.
+for (const s of document.querySelectorAll('select[data-go]')) s.onchange = () => { location.href = s.value; };
+// Long lists that show one part at a time, such as one season. ?part= opens one of them.
+for (const s of document.querySelectorAll('select[data-show]')) { const open = () => { for (const d of $(s.dataset.show).children) d.hidden = d.dataset.part !== s.value; }, asked = param('part'); if ([...s.options].some((o) => o.value === asked)) s.value = asked; s.onchange = () => { open(); setParams({ part: s.value }); }; open(); }
+// On a club's page: keep this club for the home page, or let it go.
+for (const b of document.querySelectorAll('[data-myclub]')) {
+  const tell = () => { const mine = myClub() === b.dataset.myclub; b.textContent = mine ? 'This is your club' : 'Make this your club'; b.setAttribute('aria-pressed', mine); }; tell(); b.hidden = false;
+  b.onclick = () => { setMyClub(myClub() === b.dataset.myclub ? null : b.dataset.myclub); tell(); };
+}
+// Pages split into views: one shows at a time, and the address remembers which. A view can belong to a group, which shares a tab and has its own row of choices.
+const views = [...document.querySelectorAll('[data-view]')];
+function openView() {
+  const now = views.find((v) => `#${v.dataset.view}` === location.hash) ?? views[0], group = now.dataset.group ?? '';
+  for (const v of views) v.hidden = v !== now;
+  for (const row of document.querySelectorAll('[data-choices]')) row.hidden = row.dataset.choices !== group;
+  for (const a of document.querySelectorAll('.tabs a[href^="#"], [data-choices] a')) { if (a.hash === `#${now.dataset.view}` || (group && a.dataset.group === group)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+}
+// On a phone the tabs run past the edge, so bring the chosen one into sight.
+const showTab = () => { const row = document.querySelector('.tabs > div'), on = row?.querySelector('[aria-current]'); if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; };
+if (views.length) { addEventListener('hashchange', () => { openView(); showTab(); const tabs = document.querySelector('.tabs'); if (tabs.getBoundingClientRect().top < 0) tabs.scrollIntoView(); }); openView(); }
+showTab();
+
+// ---------- Search ----------
+const search = document.querySelector('.search'), box = search.querySelector('input'), results = search.querySelector('.results');
+let people; const load = () => (people ??= Promise.all([getJSON('data/search.json'), getJSON('data/cups.json')]).then(([list, { cups }]) => ({ players: list.map(([name, at, team]) => ({ name, at, team, plain: plain(name) })), cups })).catch((e) => { people = null; throw e; }));
+const result = (href, team, name, note) => `<a href="${href}">${team ? shirtSVG(team) : ''}<span>${esc(name)}</span><small>${note}</small></a>`;
+box.onfocus = () => { load().catch(() => {}); };
+box.oninput = async () => {
+  const q = plain(box.value.trim()); if (q.length < 2) { results.hidden = true; return; }
+  let list; try { list = await load(); } catch { results.innerHTML = '<p>Search did not load. Check your connection and try again.</p>'; results.hidden = false; return; }
+  if (q !== plain(box.value.trim())) return;
+  const starts = (s) => s.split(/[\s-]/).some((w) => w.startsWith(q)), first = (a, b) => starts(plain(b)) - starts(plain(a));
+  // "la liga 2015" goes straight to that season.
+  const year = q.match(/\b(20[12]\d)\b/)?.[1], word = q.replace(/\b20[12]\d\S*/, '').trim(), season = year && `${year}-${String(Number(year) + 1).slice(2)}`;
+  if (season && Number(year) >= 2010 && Number(year) <= 2025 && word) { const list = Object.keys(LEAGUES).filter((l) => plain(LEAGUES[l].name).includes(word)); if (list.length) { results.innerHTML = list.map((l) => result(seasonURL(l, season), null, `${LEAGUES[l].name} ${years(season)}`, 'Season')).join(''); results.hidden = false; return; } }
+  const found = [...Object.values(LEAGUES).map((l) => [l.name, `/${l.slug}/`, 'League']), ...list.cups.map((c) => [c.name, `/cups/${c.slug}/`, 'Cup'])].filter(([name]) => plain(name).includes(q)).slice(0, 3).map(([name, href, note]) => result(href, null, name, note));
+  found.push(...Object.keys(CLUBS).filter((c) => plain(c).includes(q)).sort(first).slice(0, 4).map((c) => result(clubURL(c), c, c, 'Club')), ...list.players.filter((p) => p.plain.includes(q)).sort((a, b) => starts(b.plain) - starts(a.plain)).slice(0, 7).map((p) => result(playerURL(p), p.team, p.name, p.team)));
+  results.innerHTML = found.join('') || '<p>Nothing matches. Goalkeepers are not included, and players are only here if one of their matches has full stats.</p>'; results.hidden = false;
+};
+search.onkeydown = (e) => {
+  const links = [...results.querySelectorAll('a')], i = links.indexOf(document.activeElement);
+  if (e.key === 'Escape') { results.hidden = true; box.focus(); } if (e.key === 'Enter' && document.activeElement === box) links[0]?.click();
+  if (e.key === 'ArrowDown') { e.preventDefault(); links[Math.min(i + 1, links.length - 1)]?.focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? links[i - 1] : box).focus(); }
+};
+document.addEventListener('pointerdown', (e) => { if (!search.contains(e.target)) results.hidden = true; });
+search.addEventListener('focusout', (e) => { if (e.relatedTarget && !search.contains(e.relatedTarget)) results.hidden = true; });

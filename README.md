@@ -4,4 +4,4 @@ The built pages of [everytouch.github.io](https://everytouch.github.io): results
 
 How it works, how accurate it is, and every source and license: [About](https://everytouch.github.io/about/).
 
-Stats from StatsBomb Open Data. Results from openfootball and Wikipedia (CC BY-SA 4.0). University film from SoccerTrack v2 (CC BY 4.0).
+Stats from StatsBomb Open Data. Results from openfootball and Wikipedia (CC BY-SA 4.0). University film from SoccerTrack v2 (CC BY 4.0). Tracked runs from SkillCorner Open Data (MIT).
