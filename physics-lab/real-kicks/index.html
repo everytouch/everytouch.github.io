@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; frame-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Real kicks: Every Touch</title>
+<meta name="description" content="249 long kicks from seven tracked German games, compared with what gravity, drag and the Magnus force say should happen.">
+<link rel="canonical" href="https://everytouch.github.io/physics-lab/real-kicks/">
+<meta property="og:title" content="Real kicks: Every Touch">
+<meta property="og:description" content="249 long kicks from seven tracked German games, compared with what gravity, drag and the Magnus force say should happen.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Every Touch">
+<meta property="og:url" content="https://everytouch.github.io/physics-lab/real-kicks/">
+<meta property="og:image" content="https://everytouch.github.io/assets/716db8d610/img/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3d2a">
+<link rel="icon" href="/assets/716db8d610/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/716db8d610/img/icon-180.png">
+<link rel="preload" href="/assets/716db8d610/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/716db8d610/style.css">
+<link rel="modulepreload" href="/assets/716db8d610/realkicks.js">
+<link rel="modulepreload" href="/assets/716db8d610/site.js">
+<link rel="modulepreload" href="/assets/716db8d610/clubs.js">
+<link rel="modulepreload" href="/assets/716db8d610/shirts.js">
+<link rel="modulepreload" href="/assets/716db8d610/views.js">
+<link rel="modulepreload" href="/assets/716db8d610/physics.js">
+<link rel="modulepreload" href="/assets/716db8d610/labview.js">
+<link rel="modulepreload" href="/assets/716db8d610/ball.js">
+<link rel="modulepreload" href="/assets/716db8d610/pitch.js">
+<link rel="modulepreload" href="/assets/716db8d610/engine.js">
+<link rel="preload" href="/assets/716db8d610/data/physics/kicks.json" as="fetch" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div><a href="/" class="name" translate="no">Every Touch</a><nav aria-label="Main"><a href="/replays/">Replays</a><a href="/leagues/">Leagues</a><a href="/cups/">Cups</a><a href="/teams/">Teams</a><a href="/players/">Players</a><a href="/film-room/">Film Room</a><a href="/academy/">Academy</a><a href="/physics-lab/" aria-current="page">Physics Lab</a><a href="/about/">About</a></nav><div class="search" role="search"><input type="search" name="find" placeholder="Find a club, player or cup…" aria-label="Find a club, player or cup" autocomplete="off" spellcheck="false"><div class="results" hidden></div></div></div></header>
+<nav class="trail" id="trail" aria-label="You are here"><div><a href="/physics-lab/">Physics Lab</a><span aria-current="page">Real kicks</span></div></nav>
+<main id="main" tabindex="-1">
+<nav class="tabs" aria-label="Physics Lab"><div><a href="/physics-lab/">Overview</a><a href="/physics-lab/free-kick/">Free kick</a><a href="/physics-lab/real-kicks/" aria-current="page">Real kicks</a><a href="/physics-lab/sprint/">Sprint</a><a href="/physics-lab/space/">Space</a><a href="/physics-lab/code/">Code</a></div></nav><div class="wrap first">
+<div class="pagehead"><h1>Real kicks</h1><p>The free kick lab uses three forces. Here they meet 249 long kicks from seven German games, where the ball’s place was measured 25 times a second.</p></div>
+<section class="panel kickpanel" id="kickpanel" aria-label="Ten real kicks"><ul id="kickList" class="kicklist"><li><button type="button" data-i="0" aria-pressed="true"><b>The longest</b><span>Christian Mathenia</span></button></li><li><button type="button" data-i="1" aria-pressed="false"><b>The highest</b><span>Dejan Stojanovic</span></button></li><li><button type="button" data-i="2" aria-pressed="false"><b>The hardest shot</b><span>David Otto</span></button></li><li><button type="button" data-i="3" aria-pressed="false"><b>Bent most to the left</b><span>Florian Kastenmeier</span></button></li><li><button type="button" data-i="4" aria-pressed="false"><b>Bent most to the right</b><span>Kenny Hussein Redondo</span></button></li><li><button type="button" data-i="5" aria-pressed="false"><b>The corner with the most bend</b><span>Nadiem Amiri</span></button></li><li><button type="button" data-i="6" aria-pressed="false"><b>The free kick with the most bend</b><span>Jorrit Hendrix</span></button></li><li><button type="button" data-i="7" aria-pressed="false"><b>The most backspin</b><span>Christian Mathenia</span></button></li><li><button type="button" data-i="8" aria-pressed="false"><b>The most topspin</b><span>Hikmet Çiftçi</span></button></li><li><button type="button" data-i="9" aria-pressed="false"><b>The least spin</b><span>Markus Kolke</span></button></li></ul>
+<div class="kickside"><header><h2 id="kickTitle">The longest: Christian Mathenia</h2><p class="note" id="kickMeta">&nbsp;</p></header>
+<figure><canvas id="high" role="img" aria-label="The kick from the side: measured places, the lab’s path and the path without air"></canvas><figcaption>From the side</figcaption></figure><figure class="kickabove"><canvas id="wide" role="img" aria-label="The same kick from above, on the same scale"></canvas><figcaption>From above</figcaption></figure>
+<div class="racebar slim"><button type="button" id="play" class="main">Play</button><input type="range" id="when" min="0" max="1" step="0.01" value="0" aria-label="Time since the kick" autocomplete="off"><output id="whenText" for="when">0.00 s</output></div>
+<ul class="linekey"><li><i class="seen"></i>Measured</li><li><i class="model"></i>The lab’s three forces</li><li><i class="noair"></i>The same launch with no air</li></ul><dl class="readings across" id="kickFacts"></dl></div></section>
+<div class="pagehead"><h2>What 249 kicks say together</h2></div>
+<div class="columns even"><section class="panel"><header><div><h2>Long kicks measure gravity</h2><p class="note">Each dot is one kick, placed at the gravity its flight points to.</p></div></header><canvas id="gravityDots" class="chart" role="img" aria-label="249 kicks by the gravity each one points to. The middle value is 9.78 meters per second squared, and half of the kicks fall between 9.36 and 10.46."></canvas><p class="note tipline" id="gravityTip">Point at a dot to read it.</p><p class="say">The middle answer is <b>9.78 m/s²</b>. The textbook says 9.8. One kick alone can be well off, but each of the seven games on its own gives between 9.7 and 10.1.</p></section>
+<section class="panel"><header><div><h2>Bending the ball costs speed</h2><p class="note">Each dot is one kick: the push from its spin, and its drag.</p></div></header><canvas id="dragDots" class="chart" role="img" aria-label="249 kicks by lift number and drag number. Kicks with more lift have more drag, along a curve that starts at 0.175."></canvas><p class="note tipline" id="dragTip">Point at a dot to read it.</p><p class="say">The more the spin pushes, the more drag the ball meets. The curve is <i>C</i><sub>D</sub> = 0.175 + 1.51 <i>C</i><sub>L</sub>². A wing works the same way: it pays for its lift with drag.</p></section></div>
+<section class="explain"><h2>How this was checked</h2><div><article><h3>Fitting a kick</h3><p>The computer looks for the launch, the drag and the spin that bring the path closest to the measured places. With air and spin the usual miss is 4 cm over a whole flight. With gravity alone it is 105 cm.</p></article><article><h3>Which kicks count</h3><p>Kicks that flew more than 25 m in one clean arc, and that the forces can follow within 12 cm. For the gravity count, 9.8 was never assumed: every kick was free to pick its own number. The ten shown are chosen by rule, like the longest or the most bent.</p></article><article><h3>What to keep in mind</h3><p>Spin was not measured. It is worked out from how the ball curved. The ball’s size and weight are the usual ones, and the tracking may have been smoothed. Games: <a href="https://doi.org/10.1038/s41597-025-04505-y">Bassek and others, 2025</a>, CC BY 4.0.</p></article></div></section>
+</div>
+</main>
+<footer class="site"><div><a class="source" href="https://github.com/statsbomb/open-data"><span>Match data</span><img src="/assets/716db8d610/img/statsbomb.png" width="150" height="24" alt="StatsBomb" loading="lazy"></a><p>Made by Leo Bertolucci. Also uses <a href="/about/#sources">Wyscout, SkillCorner, DFL</a>, openfootball and Wikipedia. Not connected to any league or club. <a href="/about/">How it works</a></p></div></footer>
+<script type="module" src="/assets/716db8d610/realkicks.js"></script>
+</body>
+</html>

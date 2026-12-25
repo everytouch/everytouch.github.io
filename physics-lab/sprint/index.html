@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; frame-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>The physics of a sprint: Every Touch</title>
+<meta name="description" content="Real sprints from tracked games: speed, acceleration, distance and the push a runner needs, read from one curve.">
+<link rel="canonical" href="https://everytouch.github.io/physics-lab/sprint/">
+<meta property="og:title" content="The physics of a sprint: Every Touch">
+<meta property="og:description" content="Real sprints from tracked games: speed, acceleration, distance and the push a runner needs, read from one curve.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Every Touch">
+<meta property="og:url" content="https://everytouch.github.io/physics-lab/sprint/">
+<meta property="og:image" content="https://everytouch.github.io/assets/716db8d610/img/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3d2a">
+<link rel="icon" href="/assets/716db8d610/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/716db8d610/img/icon-180.png">
+<link rel="preload" href="/assets/716db8d610/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/716db8d610/style.css">
+<link rel="modulepreload" href="/assets/716db8d610/sprint.js">
+<link rel="modulepreload" href="/assets/716db8d610/site.js">
+<link rel="modulepreload" href="/assets/716db8d610/clubs.js">
+<link rel="modulepreload" href="/assets/716db8d610/shirts.js">
+<link rel="modulepreload" href="/assets/716db8d610/views.js">
+<link rel="modulepreload" href="/assets/716db8d610/physics.js">
+<link rel="modulepreload" href="/assets/716db8d610/labview.js">
+<link rel="modulepreload" href="/assets/716db8d610/ball.js">
+<link rel="modulepreload" href="/assets/716db8d610/pitch.js">
+<link rel="modulepreload" href="/assets/716db8d610/engine.js">
+<link rel="preload" href="/assets/716db8d610/data/physics/sprints.json" as="fetch" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div><a href="/" class="name" translate="no">Every Touch</a><nav aria-label="Main"><a href="/replays/">Replays</a><a href="/leagues/">Leagues</a><a href="/cups/">Cups</a><a href="/teams/">Teams</a><a href="/players/">Players</a><a href="/film-room/">Film Room</a><a href="/academy/">Academy</a><a href="/physics-lab/" aria-current="page">Physics Lab</a><a href="/about/">About</a></nav><div class="search" role="search"><input type="search" name="find" placeholder="Find a club, player or cup…" aria-label="Find a club, player or cup" autocomplete="off" spellcheck="false"><div class="results" hidden></div></div></div></header>
+<nav class="trail" id="trail" aria-label="You are here"><div><a href="/physics-lab/">Physics Lab</a><span aria-current="page">Sprint</span></div></nav>
+<main id="main" tabindex="-1">
+<nav class="tabs" aria-label="Physics Lab"><div><a href="/physics-lab/">Overview</a><a href="/physics-lab/free-kick/">Free kick</a><a href="/physics-lab/real-kicks/">Real kicks</a><a href="/physics-lab/sprint/" aria-current="page">Sprint</a><a href="/physics-lab/space/">Space</a><a href="/physics-lab/code/">Code</a></div></nav><div class="wrap first">
+<div class="pagehead"><h1>The physics of a sprint</h1><p>Twelve fast runs from seven German games. The dots are measured speeds. The line is one short rule about pushing.</p></div>
+<section class="panel" id="sprintpanel"><header class="picks"><div class="dial pick"><label for="runner">Sprint</label><select id="runner" autocomplete="off"><option value="0">Leroy Sané, 36.3 km/h (Köln v Bayern Munich)</option><option value="1">Erhan Mašović, 33.7 km/h (Bochum v Bayer Leverkusen)</option><option value="2">Kangni Ananou, 33.3 km/h (Düsseldorf v Hansa Rostock)</option><option value="3">Kristoffer Peterson, 33.2 km/h (Düsseldorf v Hansa Rostock)</option><option value="4">Linton Maina, 32.9 km/h (Köln v Bayern Munich)</option><option value="5">Jeremie Frimpong, 32.9 km/h (Bochum v Bayer Leverkusen)</option><option value="6">Aaron Opoku-Tiawiah, 32.8 km/h (Düsseldorf v Kaiserslautern)</option><option value="7">Michal Karbownik, 32.7 km/h (Düsseldorf v Hansa Rostock)</option><option value="8">Kai Pröger, 32.4 km/h (Düsseldorf v Hansa Rostock)</option><option value="9">Dawid Kownacki, 31.9 km/h (Düsseldorf v Nürnberg)</option><option value="10">Michal Karbownik, 31.6 km/h (Düsseldorf v St. Pauli)</option><option value="11">Konrad Faber, 30.2 km/h (Düsseldorf v Jahn Regensburg)</option></select></div><div class="dial pick"><label for="rival">Race against</label><select id="rival" autocomplete="off"><option value="">Nobody</option><option value="0">Leroy Sané, 36.3 km/h (Köln v Bayern Munich)</option><option value="1">Erhan Mašović, 33.7 km/h (Bochum v Bayer Leverkusen)</option><option value="2">Kangni Ananou, 33.3 km/h (Düsseldorf v Hansa Rostock)</option><option value="3">Kristoffer Peterson, 33.2 km/h (Düsseldorf v Hansa Rostock)</option><option value="4">Linton Maina, 32.9 km/h (Köln v Bayern Munich)</option><option value="5">Jeremie Frimpong, 32.9 km/h (Bochum v Bayer Leverkusen)</option><option value="6">Aaron Opoku-Tiawiah, 32.8 km/h (Düsseldorf v Kaiserslautern)</option><option value="7">Michal Karbownik, 32.7 km/h (Düsseldorf v Hansa Rostock)</option><option value="8">Kai Pröger, 32.4 km/h (Düsseldorf v Hansa Rostock)</option><option value="9">Dawid Kownacki, 31.9 km/h (Düsseldorf v Nürnberg)</option><option value="10">Michal Karbownik, 31.6 km/h (Düsseldorf v St. Pauli)</option><option value="11">Konrad Faber, 30.2 km/h (Düsseldorf v Jahn Regensburg)</option></select></div></header>
+<div class="runhead"><h2 id="runTitle">Leroy Sané</h2><p class="note" id="runMeta">&nbsp;</p></div><canvas id="strip" role="img" aria-label="The runner on a strip of grass with a line every 10 meters. The arrow is the acceleration."></canvas>
+<div class="racebar slim"><button type="button" id="play" class="main">Play</button><input type="range" id="when" min="0" max="1" step="0.01" value="0" aria-label="Time in the sprint" autocomplete="off"><output id="whenText" for="when">0.00 s</output></div>
+<div class="sprintrow"><figure><canvas id="curve" role="img" aria-label="Speed against time, with the measured speeds as dots and the fitted curve as a line"></canvas><figcaption class="note">The slope of the curve is the acceleration. The shaded area is the distance. The arrow on the grass is the acceleration too.</figcaption></figure>
+<dl class="readings"><div><dt>Speed</dt><dd id="nSpeed"></dd><dd class="why" id="sSpeed"></dd></div><div><dt>Acceleration</dt><dd id="nAccel"></dd><dd class="why">The slope right now.</dd></div><div><dt>Distance</dt><dd id="nFar"></dd><dd class="why">The area so far.</dd></div><div><dt>Push for each kilogram</dt><dd id="nPush"></dd><dd class="why" id="sPush"></dd></div></dl></div></section>
+<div class="columns even"><section class="panel"><header><div><h2>Give the runner a mass</h2><p class="note">Body weight is not in the data, so pick one.</p></div></header><div class="massbox"><div class="dial"><label for="mass">Mass</label><output id="massText" for="mass">79 kg</output><input type="range" id="mass" min="55" max="100" step="1" value="79" autocomplete="off"></div><p id="massLine"></p><p id="fallLine"></p><p class="note">79 kg is the average of the male soccer players in a large sprint study (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6655540">Haugen and others, 2019</a>).</p></div></section>
+<section class="panel"><header><div><h2>Split times</h2><p class="note">The clock starts when the runner passes 6 km/h.</p></div></header><table class="data splits" id="splits"></table></section></div>
+<section class="explain"><h2>One rule, one curve</h2><div><article><h3>The rule</h3><p>The closer a runner is to top speed, the less they can still push: <i>a</i> = (<i>v</i><sub>max</sub> − <i>v</i>) ÷ <i>τ</i>. Add that up over time and the speed is <i>v</i> = <i>v</i><sub>max</sub>(1 − <i>e</i><sup>−<i>t</i>/<i>τ</i></sup>). Something falling through a thick liquid follows the same curve (<a href="https://media.isbweb.org/images/conferences/isb-congresses/2013/oral/sb-sprinting.04.pdf">Samozino and others, 2013</a>).</p><p id="lawNumbers"></p></article><article><h3>Which sprints count</h3><p>In seven games, players went from under 6 to over 27 km/h 861 times. 87 of those runs were straight, at least 20 m long and close enough to one curve to measure. These are the twelve fastest, with every game included.</p></article><article><h3>What it leaves out</h3><p>Air resistance, so the real push is a little bigger. The usual push at the start is 6 N/kg. In sprint tests men start with 7 to 10, but a test starts from a standstill at full effort, and a run in a game rarely does. Games: <a href="https://doi.org/10.1038/s41597-025-04505-y">Bassek and others, 2025</a>, CC BY 4.0.</p></article></div></section>
+</div>
+</main>
+<footer class="site"><div><a class="source" href="https://github.com/statsbomb/open-data"><span>Match data</span><img src="/assets/716db8d610/img/statsbomb.png" width="150" height="24" alt="StatsBomb" loading="lazy"></a><p>Made by Leo Bertolucci. Also uses <a href="/about/#sources">Wyscout, SkillCorner, DFL</a>, openfootball and Wikipedia. Not connected to any league or club. <a href="/about/">How it works</a></p></div></footer>
+<script type="module" src="/assets/716db8d610/sprint.js"></script>
+</body>
+</html>
