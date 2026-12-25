@@ -11,28 +11,28 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Every Touch">
 <meta property="og:url" content="https://everytouch.github.io/physics-lab/">
-<meta property="og:image" content="https://everytouch.github.io/assets/5e867e1ec9/img/share.png">
+<meta property="og:image" content="https://everytouch.github.io/assets/e16951c6e3/img/share.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f3d2a">
-<link rel="icon" href="/assets/5e867e1ec9/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/5e867e1ec9/img/icon-180.png">
-<link rel="preload" href="/assets/5e867e1ec9/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/5e867e1ec9/style.css">
-<link rel="modulepreload" href="/assets/5e867e1ec9/labhome.js">
-<link rel="modulepreload" href="/assets/5e867e1ec9/site.js">
-<link rel="modulepreload" href="/assets/5e867e1ec9/clubs.js">
-<link rel="modulepreload" href="/assets/5e867e1ec9/shirts.js">
-<link rel="modulepreload" href="/assets/5e867e1ec9/views.js">
-<link rel="modulepreload" href="/assets/5e867e1ec9/physics.js">
-<link rel="modulepreload" href="/assets/5e867e1ec9/labview.js">
-<link rel="modulepreload" href="/assets/5e867e1ec9/ball.js">
-<link rel="modulepreload" href="/assets/5e867e1ec9/pitch.js">
-<link rel="modulepreload" href="/assets/5e867e1ec9/engine.js">
-<link rel="modulepreload" href="/assets/5e867e1ec9/kicks.js">
+<link rel="icon" href="/assets/e16951c6e3/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/e16951c6e3/img/icon-180.png">
+<link rel="preload" href="/assets/e16951c6e3/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/e16951c6e3/style.css">
+<link rel="modulepreload" href="/assets/e16951c6e3/labhome.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/site.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/clubs.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/shirts.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/views.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/physics.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/labview.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/ball.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/pitch.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/engine.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/kicks.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div><a href="/" class="name" translate="no">Every Touch</a><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="/replays/">Replays</a><a href="/film-room/">Film Room</a><a href="/leagues/">Leagues</a><a href="/cups/">Cups</a><a href="/players/">Players</a><a href="/physics-lab/" aria-current="page">Physics Lab</a><a href="/about/">About</a></nav><div class="search" role="search"><input type="search" name="find" placeholder="Find a club, player or cup…" aria-label="Find a club, player or cup" autocomplete="off" spellcheck="false"><div class="results" hidden></div></div></div></header>
+<header class="site"><div><a href="/" class="name" translate="no">Every Touch</a><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="/replays/">Replays</a><a href="/film-room/">Film Room</a><a href="/analysis/">Analysis</a><a href="/leagues/">Leagues</a><a href="/cups/">Cups</a><a href="/players/">Players</a><a href="/physics-lab/" aria-current="page">Physics Lab</a><a href="/about/">About</a></nav><div class="search" role="search"><input type="search" name="find" placeholder="Find a club, player or cup…" aria-label="Find a club, player or cup" autocomplete="off" spellcheck="false"><div class="results" hidden></div></div></div></header>
 <main id="main" tabindex="-1">
 <nav class="tabs" aria-label="Physics Lab"><div><a href="/physics-lab/" aria-current="page">Overview</a><a href="/physics-lab/free-kick/">Free kick</a><a href="/physics-lab/real-kicks/">Real kicks</a><a href="/physics-lab/sprint/">Sprint</a><a href="/physics-lab/space/">Space</a><a href="/physics-lab/code/">Code</a></div></nav><section class="opening labopening"><div class="wrap"><div class="pitchline"><h1>Physics Lab</h1><p>What bends a free kick, how hard a sprinter pushes, and who gets to the ball first. Set it yourself, or check it against real games.</p><div class="actions"><a class="button bright" id="homeSet" href="/physics-lab/free-kick/">Set this kick yourself</a></div></div>
 <figure class="labshow"><canvas id="homeKick" role="img" aria-label="A free kick with arrows for weight, drag and the Magnus force"></canvas><figcaption><span id="homeName">Bend it, at half speed</span><button type="button" class="clear" id="nextKick">Next kick</button></figcaption></figure></div></section>
@@ -50,7 +50,7 @@ t = t + dt</code></pre><b>Code</b><span>The simulation in Python. Change a line 
 </div>
 <section class="explain onelaw"><h2>One law runs through all of it</h2><div><article><h3>Σ<i>F</i> = <i>ma</i></h3><p>Add up the pushes, divide by the mass, and you know how the motion changes. The ball gets weight, drag and spin. A runner gets the push from the grass.</p></article><article><h3>Measured</h3><p>The real kicks and the sprints are positions from seven German games, taken 25 times a second. The space maps use those games and twenty from Australia.</p></article><article><h3>Worked out</h3><p>The free kick lab, the space maps and the code are models. Each page says where its numbers come from, what it leaves out and how it was tested.</p></article></div></section></div>
 </main>
-<footer class="site"><div><a class="source" href="https://github.com/statsbomb/open-data"><span>Match data</span><img src="/assets/5e867e1ec9/img/statsbomb.png" width="150" height="24" alt="StatsBomb" loading="lazy"></a><p>Made by Leo Bertolucci. Also uses <a href="/about/#sources">Wyscout, SkillCorner, DFL</a>, openfootball and Wikipedia. Not connected to any league or club. <a href="/about/">How it works</a></p></div></footer>
-<script type="module" src="/assets/5e867e1ec9/labhome.js"></script>
+<footer class="site"><div><a class="source" href="https://github.com/statsbomb/open-data"><span>Match data</span><img src="/assets/e16951c6e3/img/statsbomb.png" width="150" height="24" alt="StatsBomb" loading="lazy"></a><p>Made by Leo Bertolucci. Also uses <a href="/about/#sources">Wyscout, SkillCorner, DFL</a>, openfootball and Wikipedia. Not connected to any league or club. <a href="/about/">How it works</a></p></div></footer>
+<script type="module" src="/assets/e16951c6e3/labhome.js"></script>
 </body>
 </html>

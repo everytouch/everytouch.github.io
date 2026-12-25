@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; frame-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Clips from your film: Every Touch</title>
+<meta name="description" content="Open your own film of a match and every shot, press and box entry is a press away. Play them in a row, or save the list for video software. Nothing is uploaded.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Clips from your film: Every Touch">
+<meta property="og:description" content="Open your own film of a match and every shot, press and box entry is a press away. Play them in a row, or save the list for video software. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Every Touch">
+<meta property="og:url" content="https://everytouch.github.io/analysis/film/">
+<meta property="og:image" content="https://everytouch.github.io/assets/e16951c6e3/img/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3d2a">
+<link rel="icon" href="/assets/e16951c6e3/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/e16951c6e3/img/icon-180.png">
+<link rel="preload" href="/assets/e16951c6e3/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/e16951c6e3/style.css">
+<link rel="modulepreload" href="/assets/e16951c6e3/clips.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/site.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/clubs.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/shirts.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/views.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/engine.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/danger.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/xg.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/measure.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/brief.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/draw.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/discs.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/pitch.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/csv.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/locker.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/cuts.js">
+<link rel="preload" href="/assets/e16951c6e3/data/danger.json" as="fetch" crossorigin>
+<link rel="preload" href="/assets/e16951c6e3/data/xg.json" as="fetch" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div><a href="/" class="name" translate="no">Every Touch</a><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="/replays/">Replays</a><a href="/film-room/">Film Room</a><a href="/analysis/" aria-current="page">Analysis</a><a href="/leagues/">Leagues</a><a href="/cups/">Cups</a><a href="/players/">Players</a><a href="/physics-lab/">Physics Lab</a><a href="/about/">About</a></nav><div class="search" role="search"><input type="search" name="find" placeholder="Find a club, player or cup…" aria-label="Find a club, player or cup" autocomplete="off" spellcheck="false"><div class="results" hidden></div></div></div></header>
+<nav class="trail" id="trail" aria-label="You are here"><div><a href="/analysis/">Analysis</a><a href="/analysis/matches/">Match reports</a><span aria-current="page">Clips</span></div></nav>
+<main id="main" tabindex="-1">
+<div id="none" hidden class="wrap first"><div class="pagehead"><h1>No match at this address</h1><p><a href="/analysis/matches/">Pick a game from the list</a>, then press “Clips from your film”.</p></div></div>
+<div class="wrap first fills" id="desk" aria-busy="true"><div class="pagehead"><h1>Clips from your film</h1><p id="which">&nbsp;</p></div>
+<div class="clipgrid"><div class="stackup"><section class="panel filmbox"><video id="film" hidden controls playsinline></video><div id="noFilm" class="nofilm"><p>Have this match on film? Open it here. It plays from your computer and is not uploaded.</p><label class="button main">Choose a film<input type="file" id="filmFile" accept="video/*"></label><p class="note">Without a film, “Map” on the list shows each moment as a replay.</p></div></section>
+<p class="desksaid" id="said" role="status">&nbsp;</p>
+<section class="panel"><header><div><h2>Line up the film</h2><p class="note">Move the film to each kick-off and press the button. It is kept for this match.</p></div><label class="button" id="other" hidden>Another film<input type="file" id="otherFile" accept="video/*"></label></header><div class="kicks" id="kicks"></div></section></div>
+<section class="panel cliplist"><header><h2 id="count" role="status">Clips</h2><button type="button" class="main" id="playAll" disabled>Play them all</button></header><div class="clipasks"><label>What <select id="what" autocomplete="off"><option value="goals">Goals</option><option value="shots" selected>Shots</option><option value="big">Big chances</option><option value="box">Into the box</option><option value="third">Into the last third</option><option value="high">Balls won high</option><option value="breaks">Quick breaks</option><option value="corners">Corners</option><option value="touches">Every touch (pick a player)</option></select></label><label>Team <select id="side" autocomplete="off"></select></label><label>Player <select id="player" autocomplete="off"></select></label><label>Length <select id="length" autocomplete="off"><option value="short">Short</option><option value="normal" selected>Normal</option><option value="long">Long</option></select></label></div><ol id="list"></ol><p class="more"><button type="button" id="xml" disabled>Save for video software</button> <button type="button" id="csv" disabled>Save as spreadsheet</button></p></section></div>
+<section class="explain"><h2>Good to know</h2><div><article><h3>For video software</h3><p>The file is an XML edit list with a start, an end, a code and labels for each clip, laid out the way Hudl Sportscode writes them. We have not been able to test it inside that program.</p></article><article><h3>Only films you may use</h3><p>Your club’s own film, or one you have the right to. This site has no match films to download.</p></article><article><h3>When the times drift</h3><p>If the film was cut or stopped during a half, clips after the cut start late or early. Set the kick-off again so that it fits the part you are watching.</p></article></div></section></div>
+</main>
+<footer class="site"><div><a class="source" href="https://github.com/statsbomb/open-data"><span>Match data</span><img src="/assets/e16951c6e3/img/statsbomb.png" width="150" height="24" alt="StatsBomb" loading="lazy"></a><p>Made by Leo Bertolucci. Also uses <a href="/about/#sources">Wyscout, SkillCorner, DFL</a>, openfootball and Wikipedia. Not connected to any league or club. <a href="/about/">How it works</a></p></div></footer>
+<script type="module" src="/assets/e16951c6e3/clips.js"></script>
+</body>
+</html>

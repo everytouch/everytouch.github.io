@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; frame-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Your own match, from a file or tagged by hand: Every Touch</title>
+<meta name="description" content="Open match data from StatsBomb, Wyscout or any table, or tag a match by hand, and get a full report and a moving map. Nothing leaves your computer.">
+<link rel="canonical" href="https://everytouch.github.io/analysis/your-match/">
+<meta property="og:title" content="Your own match, from a file or tagged by hand: Every Touch">
+<meta property="og:description" content="Open match data from StatsBomb, Wyscout or any table, or tag a match by hand, and get a full report and a moving map. Nothing leaves your computer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Every Touch">
+<meta property="og:url" content="https://everytouch.github.io/analysis/your-match/">
+<meta property="og:image" content="https://everytouch.github.io/assets/e16951c6e3/img/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3d2a">
+<link rel="icon" href="/assets/e16951c6e3/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/e16951c6e3/img/icon-180.png">
+<link rel="preload" href="/assets/e16951c6e3/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/e16951c6e3/style.css">
+<link rel="modulepreload" href="/assets/e16951c6e3/yourmatch.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/site.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/clubs.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/shirts.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/views.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/matchfile.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/pack.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/statlist.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/statsbomb.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/locker.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/engine.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/measure.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/danger.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/xg.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/draw.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/csv.js">
+<link rel="preload" href="/assets/e16951c6e3/data/danger.json" as="fetch" crossorigin>
+<link rel="preload" href="/assets/e16951c6e3/data/xg.json" as="fetch" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div><a href="/" class="name" translate="no">Every Touch</a><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="/replays/">Replays</a><a href="/film-room/">Film Room</a><a href="/analysis/" aria-current="page">Analysis</a><a href="/leagues/">Leagues</a><a href="/cups/">Cups</a><a href="/players/">Players</a><a href="/physics-lab/">Physics Lab</a><a href="/about/">About</a></nav><div class="search" role="search"><input type="search" name="find" placeholder="Find a club, player or cup…" aria-label="Find a club, player or cup" autocomplete="off" spellcheck="false"><div class="results" hidden></div></div></div></header>
+<main id="main" tabindex="-1">
+<nav class="tabs" aria-label="Analysis"><div><a href="/analysis/">Overview</a><a href="/analysis/players/">Find a player</a><a href="/analysis/teams/">Team reports</a><a href="/analysis/matches/">Match reports</a><a href="/analysis/your-match/" aria-current="page">Your own match</a></div></nav>
+<div class="wrap first"><div class="pagehead"><h1>Your own match</h1><p>Bring a match of any team, from school to professional, and get the same report and the same moving map as the big ones. It stays in this browser. Nothing is uploaded, and nobody else can see it.</p></div>
+<section class="panel" id="shelf" hidden><header><div><h2>Your matches</h2><p class="note">Kept in this browser. Clearing its data removes them, so save the ones that matter as a file. <a class="link" id="addUp" href="/analysis/your-team/" hidden></a></p></div><button type="button" id="saveAll" hidden>Save all as one file</button></header><ul class="shelflist" id="shelfList"></ul></section>
+<div class="split fits"><section class="panel owncard"><h2>Open a file</h2><p>One match, one action a row: who, what, when and where. StatsBomb event files, Wyscout event files and plain tables (CSV) work.</p><div id="zone" class="dropzone"><label class="button main">Choose a file<input type="file" id="file" multiple accept=".csv,.tsv,.txt,.json,text/csv,application/json"></label><span>or drop it here</span></div><p class="note" id="fileSaid" role="status">StatsBomb gives two files for a match, events and lineups. Choose both at once. Several matches at once work too.</p><p class="more"><button type="button" class="textlink" id="sample">Try it with the 2018 World Cup final</button> <a class="textlink" id="sampleFile" href="/analysis/your-match/" download="sample match.csv">See what the table looks like</a></p></section>
+<section class="panel owncard"><h2>Tag it by hand</h2><p>No data? Make it. Watch the match on film or live, press who has the ball and where. One press is one touch, and the passes, runs and lost balls are worked out from who has it next.</p><p><a class="button main" href="/analysis/tag/">Start tagging</a></p><p class="note">Your film plays beside the pitch, straight from your computer. A shorter spell works too: tag only the first 15 minutes, or only your attacks.</p></section></div>
+<section class="panel" id="check" hidden><header><div><h2>Check it before you keep it</h2><p class="note" id="seenNote" role="status">&nbsp;</p></div><button type="button" class="main" id="keep">Keep it and open the report</button></header>
+<div class="checkgrid"><div id="seen"><p class="seenscore" id="seenScore">&nbsp;</p><div class="pairs2 brief" id="seenShots"></div></div>
+<form class="asksbox"><div id="named" class="pairform"><label>Home team <input type="text" id="nameHome" maxlength="40" autocomplete="off"></label><label>Away team <input type="text" id="nameAway" maxlength="40" autocomplete="off"></label></div><div class="pairform"><label>Home color <input type="color" id="colorHome" value="#0b6b45"></label><label>Away color <input type="color" id="colorAway" value="#b8352a"></label></div><div class="pairform"><label>Date <input type="date" id="date"></label><label>Competition <input type="text" id="competition" maxlength="80" autocomplete="off"></label></div><p><button type="button" id="swap">Swap home and away</button></p></form></div>
+<div id="columns" class="columnsbox" hidden><h3>What is what</h3><p class="note">The page has guessed. Change anything it got wrong.</p><div class="picks"><label><span>Home team</span><select id="teamHome"></select></label><label><span>Away team</span><select id="teamAway"></select></label><label><span>Size of the pitch in the file</span><select id="scale"></select></label><label><span>Direction</span><select id="way"></select></label><label class="tick"><input type="checkbox" id="flip"> <span>Turn left and right around</span></label></div><details open><summary>Columns</summary><div class="picks" id="cols"></div></details><details><summary>Words for each action</summary><div class="picks" id="words"></div></details></div></section>
+<div class="split fits"><section class="panel owncard teamcard"><h2>Follow your team all season</h2><p>Keep every match here and the page adds them up: chances for and against, pressing, where the attacks go, and every player per 90 minutes.</p><p><a class="link" href="/analysis/your-team/?sample=1">See it with France’s 7 games at the 2018 World Cup</a></p></section><section class="panel owncard teamcard"><h2>Cut your film into clips</h2><p>Open the film next to the report. Every shot, press, corner and box entry is one press away, or plays in a row. The list saves for video software.</p><p><a class="link" href="/analysis/film/?game=w2058017">See the list for the 2018 World Cup final</a></p></section></div>
+<section class="explain"><h2>Good to know</h2><div><article><h3>What a table needs</h3><p>A team, a player, an action, a time and a place for each row. An end point and an outcome make it better, but where they are missing the next action settles whether a pass arrived.</p></article><article><h3>What it is checked with</h3><p>The same match was loaded as a StatsBomb file, as a 0 to 100 table and as a table in meters where the teams change ends. All three gave the same report. The Wyscout reader follows their published format and has not met a real client file yet.</p></article><article><h3>Players under 18</h3><p>Names stay in this browser, but a saved file or a printed report holds them. Shirt numbers alone work just as well.</p></article></div></section></div>
+</main>
+<footer class="site"><div><a class="source" href="https://github.com/statsbomb/open-data"><span>Match data</span><img src="/assets/e16951c6e3/img/statsbomb.png" width="150" height="24" alt="StatsBomb" loading="lazy"></a><p>Made by Leo Bertolucci. Also uses <a href="/about/#sources">Wyscout, SkillCorner, DFL</a>, openfootball and Wikipedia. Not connected to any league or club. <a href="/about/">How it works</a></p></div></footer>
+<script type="module" src="/assets/e16951c6e3/yourmatch.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; frame-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Your team, all matches together: Every Touch</title>
+<meta name="description" content="Every match you keep, added up: chances for and against, pressing, ways of attacking and every player per 90 minutes.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Your team, all matches together: Every Touch">
+<meta property="og:description" content="Every match you keep, added up: chances for and against, pressing, ways of attacking and every player per 90 minutes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Every Touch">
+<meta property="og:url" content="https://everytouch.github.io/analysis/your-team/">
+<meta property="og:image" content="https://everytouch.github.io/assets/e16951c6e3/img/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3d2a">
+<link rel="icon" href="/assets/e16951c6e3/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/e16951c6e3/img/icon-180.png">
+<link rel="preload" href="/assets/e16951c6e3/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/e16951c6e3/style.css">
+<link rel="modulepreload" href="/assets/e16951c6e3/yourteam.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/site.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/clubs.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/shirts.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/views.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/engine.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/danger.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/xg.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/measure.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/draw.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/locker.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/csv.js">
+<link rel="preload" href="/assets/e16951c6e3/data/danger.json" as="fetch" crossorigin>
+<link rel="preload" href="/assets/e16951c6e3/data/xg.json" as="fetch" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div><a href="/" class="name" translate="no">Every Touch</a><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="/replays/">Replays</a><a href="/film-room/">Film Room</a><a href="/analysis/" aria-current="page">Analysis</a><a href="/leagues/">Leagues</a><a href="/cups/">Cups</a><a href="/players/">Players</a><a href="/physics-lab/">Physics Lab</a><a href="/about/">About</a></nav><div class="search" role="search"><input type="search" name="find" placeholder="Find a club, player or cup…" aria-label="Find a club, player or cup" autocomplete="off" spellcheck="false"><div class="results" hidden></div></div></div></header>
+<nav class="trail" id="trail" aria-label="You are here"><div><a href="/analysis/">Analysis</a><a href="/analysis/your-match/">Your own match</a><span aria-current="page">Your team</span></div></nav>
+<main id="main" tabindex="-1">
+<div class="wrap first"><div id="empty" hidden><div class="pagehead"><h1>Your team</h1><p>No matches are kept in this browser yet.</p></div><p><a class="button main" href="/analysis/your-match/">Add the first one</a> <a class="button" href="/analysis/your-team/?sample=1">See an example</a></p></div>
+<div id="team" class="teamreport ownteam fills" aria-busy="true"><div class="pagehead sided"><div><h1 id="name">&nbsp;</h1><p id="record">Adding up the matches…</p><p class="note" id="sampleNote" hidden>An example: France at the 2018 World Cup. Data: <a class="link" href="https://doi.org/10.1038/s41597-019-0247-7">Pappalardo and others, 2019</a>, from Wyscout, CC BY 4.0.</p></div><div class="reportbar noprint"><label class="quiet">Team <select id="who" autocomplete="off"></select></label><button type="button" id="save">Save the numbers</button><button type="button" id="print">Print or save as PDF</button></div></div>
+<section class="panel briefsays span2"><header><h2>In short</h2></header><ul id="says"></ul></section>
+<section class="panel"><header><div><h2>Chances, match by match</h2><p class="note">Expected goals, oldest first.</p></div><p class="note keys"><span><i class="us"></i>theirs</span><span><i class="them"></i>allowed</span></p></header><div id="run" class="sheetbox"></div></section>
+<section class="panel"><header><h2>Every match</h2></header><div class="scroller" tabindex="0" role="region" aria-label="Every match"><table class="data teamgames owngames" id="games"></table></div></section>
+<div class="split fits"><section class="panel"><header><div><h2>Ways into the last third</h2><p class="note">Attacking upwards.</p></div></header><div class="pairs2" id="lanes"></div></section><section class="panel"><header><div><h2>When it happens</h2><p class="note">Expected goals by quarter of an hour.</p></div><p class="note keys"><span><i class="us"></i>theirs</span><span><i class="them"></i>allowed</span></p></header><div id="parts" class="sheetbox"></div></section></div>
+<section class="panel"><header><div><h2>Shots</h2><p class="note">Attacking upwards. A bigger circle means more shots from there. A darker one means better chances.</p></div></header><div class="pairs2" id="shots"></div></section>
+<section class="panel"><header><div><h2>Every player</h2><p class="note">Point at a heading to see what it means.</p></div><fieldset id="per" class="switch"><legend>Totals or per 90 minutes</legend><label><input type="radio" name="per" value="total" checked><span>Total</span></label><label><input type="radio" name="per" value="90"><span>Per 90</span></label></fieldset></header><div class="scroller" tabindex="0" role="region" aria-label="Every player"><table class="data briefplayers" id="crew"></table></div></section></div></div>
+</main>
+<footer class="site"><div><a class="source" href="https://github.com/statsbomb/open-data"><span>Match data</span><img src="/assets/e16951c6e3/img/statsbomb.png" width="150" height="24" alt="StatsBomb" loading="lazy"></a><p>Made by Leo Bertolucci. Also uses <a href="/about/#sources">Wyscout, SkillCorner, DFL</a>, openfootball and Wikipedia. Not connected to any league or club. <a href="/about/">How it works</a></p></div></footer>
+<script type="module" src="/assets/e16951c6e3/yourteam.js"></script>
+</body>
+</html>

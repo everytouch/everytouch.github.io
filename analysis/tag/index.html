@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; frame-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Tag a match by hand: Every Touch</title>
+<meta name="description" content="Follow the ball: press who has it and where. One press a touch gives a full report and a moving map of any match.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Tag a match by hand: Every Touch">
+<meta property="og:description" content="Follow the ball: press who has it and where. One press a touch gives a full report and a moving map of any match.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Every Touch">
+<meta property="og:url" content="https://everytouch.github.io/analysis/tag/">
+<meta property="og:image" content="https://everytouch.github.io/assets/e16951c6e3/img/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3d2a">
+<link rel="icon" href="/assets/e16951c6e3/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/e16951c6e3/img/icon-180.png">
+<link rel="preload" href="/assets/e16951c6e3/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/e16951c6e3/style.css">
+<link rel="modulepreload" href="/assets/e16951c6e3/tag.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/site.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/clubs.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/shirts.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/views.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/pitch.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/engine.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/tagging.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/matchfile.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/pack.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/statlist.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/statsbomb.js">
+<link rel="modulepreload" href="/assets/e16951c6e3/locker.js">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div><a href="/" class="name" translate="no">Every Touch</a><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="/replays/">Replays</a><a href="/film-room/">Film Room</a><a href="/analysis/" aria-current="page">Analysis</a><a href="/leagues/">Leagues</a><a href="/cups/">Cups</a><a href="/players/">Players</a><a href="/physics-lab/">Physics Lab</a><a href="/about/">About</a></nav><div class="search" role="search"><input type="search" name="find" placeholder="Find a club, player or cup…" aria-label="Find a club, player or cup" autocomplete="off" spellcheck="false"><div class="results" hidden></div></div></div></header>
+<nav class="trail" id="trail" aria-label="You are here"><div><a href="/analysis/">Analysis</a><a href="/analysis/your-match/">Your own match</a><span aria-current="page">Tag by hand</span></div></nav>
+<main id="main" tabindex="-1">
+<div class="wrap first"><form id="setup" hidden class="setupform"><div class="pagehead"><h1>Tag a match by hand</h1><p>Type the two line-ups to start. The goalkeeper goes first, then ten more who start, then the bench. A name is optional.</p></div>
+<div class="split fits"><section class="panel"><div class="asksbox"><label>Home team <input type="text" id="nameHome" maxlength="40" required autocomplete="off"></label><label>Players, one a line <textarea id="squadHome" rows="13" spellcheck="false" placeholder="1 Rossi&#10;2 Bianchi&#10;5&#10;…"></textarea></label><label>Shirt color <input type="color" id="colorHome" value="#0b6b45"></label></div></section>
+<section class="panel"><div class="asksbox"><label>Away team <input type="text" id="nameAway" maxlength="40" required autocomplete="off"></label><label>Players, one a line <textarea id="squadAway" rows="13" spellcheck="false" placeholder="1&#10;4&#10;6&#10;…"></textarea></label><label>Shirt color <input type="color" id="colorAway" value="#b8352a"></label></div></section></div>
+<section class="panel"><div class="asksbox threeup"><label>Date <input type="date" id="date"></label><label>Competition <input type="text" id="competition" maxlength="80" autocomplete="off"></label><div class="endsbox"><span>In the first half, on your screen, the home team attacks</span><fieldset class="switch"><legend>Direction of the home team</legend><label><input type="radio" name="ends" value="right" checked><span>To the right</span></label><label><input type="radio" name="ends" value="left"><span>To the left</span></label></fieldset></div></div><p class="more"><button type="submit" class="main">Start tagging</button> <span class="note" id="setupSaid" role="status"></span></p></section></form>
+<div id="desk" hidden class="tagdesk"><section class="panel deskbar"><b id="deskScore">&nbsp;</b><span class="deskclock"><b id="clock">0:00</b> <small id="half">&nbsp;</small></span><span class="deskkeys"><button type="button" id="back" aria-label="Back 5 seconds">−5 s</button><button type="button" id="play" class="main">Start the clock</button><button type="button" id="on" aria-label="Forward 5 seconds">+5 s</button></span><button type="button" id="mark">&nbsp;</button><button type="button" id="finish" disabled>Finish and see the report</button></section>
+<p class="desksaid" id="deskSaid" role="status">&nbsp;</p>
+<div class="deskgrid"><section class="panel filmbox"><video id="film" hidden controls playsinline></video><div id="noFilm" class="nofilm"><p>Tagging from film? Open the file and it plays here. It is not uploaded.</p><label class="button">Choose a film<input type="file" id="filmFile" accept="video/*"></label><p class="note">Tagging live? Leave this empty and start the clock at kick-off.</p></div><label class="quiet" id="rateBox" hidden>Speed <select id="rate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></section><section class="panel" id="deskPitch"></section></div>
+<section class="panel tagpanel"><div class="kindrow" id="kinds" role="group" aria-label="Kind of touch"></div><div class="bothteams"><div class="taggers home" id="team-home"><h3>Home <kbd>H</kbd></h3><div id="people-home"></div><div class="changebox" id="change-home" hidden><select id="off-home" aria-label="Goes off"></select><select id="in-home" aria-label="Comes on"></select><button type="button" id="swap-home">Change</button></div></div><div class="taggers away" id="team-away"><h3>Away <kbd>A</kbd></h3><div id="people-away"></div><div class="changebox" id="change-away" hidden><select id="off-away" aria-label="Goes off"></select><select id="in-away" aria-label="Comes on"></select><button type="button" id="swap-away">Change</button></div></div></div></section>
+<div class="split fits"><section class="panel"><header><div><h2>Last touches</h2><p class="note" id="deskCount">&nbsp;</p></div><button type="button" id="undo" disabled>Take back <kbd>Z</kbd></button></header><ol class="taglist" id="tagList"></ol></section>
+<section class="panel facts"><header><h2>How to go fast</h2></header><p>Type the shirt number, then press on the pitch. Type two digits quickly for numbers over 9. <kbd>H</kbd> and <kbd>A</kbd> change the team.</p><p>For anything but a plain touch, press its key first: <kbd>S</kbd> shot, <kbd>G</kbd> goal, <kbd>C</kbd> corner, and so on. It goes back to a plain touch by itself.</p><p>The space bar stops and starts, and the arrow keys move the time by 2 seconds. Without a mouse, step onto the pitch with Tab, move with the arrows and press Enter.</p><p>Every touch is saved as you go. You can close this page and go on another day.</p></section></div></div></div>
+</main>
+<footer class="site"><div><a class="source" href="https://github.com/statsbomb/open-data"><span>Match data</span><img src="/assets/e16951c6e3/img/statsbomb.png" width="150" height="24" alt="StatsBomb" loading="lazy"></a><p>Made by Leo Bertolucci. Also uses <a href="/about/#sources">Wyscout, SkillCorner, DFL</a>, openfootball and Wikipedia. Not connected to any league or club. <a href="/about/">How it works</a></p></div></footer>
+<script type="module" src="/assets/e16951c6e3/tag.js"></script>
+</body>
+</html>
