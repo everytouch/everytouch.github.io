@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; frame-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Replays, 1,968 games as a moving map: Every Touch</title>
+<meta name="description" content="Play 1,968 games as a moving map, with every goal, heatmaps and stats that build as the clock runs. In 27 of them every player was tracked.">
+<link rel="canonical" href="https://everytouch.github.io/replays/">
+<meta property="og:title" content="Replays, 1,968 games as a moving map: Every Touch">
+<meta property="og:description" content="Play 1,968 games as a moving map, with every goal, heatmaps and stats that build as the clock runs. In 27 of them every player was tracked.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Every Touch">
+<meta property="og:url" content="https://everytouch.github.io/replays/">
+<meta property="og:image" content="https://everytouch.github.io/assets/d1d5c33aad/img/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3d2a">
+<link rel="icon" href="/assets/d1d5c33aad/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/d1d5c33aad/img/icon-180.png">
+<link rel="preload" href="/assets/d1d5c33aad/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/d1d5c33aad/style.css">
+<link rel="modulepreload" href="/assets/d1d5c33aad/replays.js">
+<link rel="modulepreload" href="/assets/d1d5c33aad/site.js">
+<link rel="modulepreload" href="/assets/d1d5c33aad/clubs.js">
+<link rel="modulepreload" href="/assets/d1d5c33aad/views.js">
+<link rel="modulepreload" href="/assets/d1d5c33aad/reel.js">
+<link rel="modulepreload" href="/assets/d1d5c33aad/pitch.js">
+<link rel="modulepreload" href="/assets/d1d5c33aad/engine.js">
+<link rel="modulepreload" href="/assets/d1d5c33aad/ball.js">
+<link rel="preload" href="/assets/d1d5c33aad/data/replays.json" as="fetch" crossorigin>
+<link rel="preload" href="/assets/d1d5c33aad/data/goals/a2016236.json" as="fetch" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div><a href="/" class="name" translate="no">Every Touch</a><nav aria-label="Main"><a href="/replays/" aria-current="page">Replays</a><a href="/leagues/">Leagues</a><a href="/cups/">Cups</a><a href="/teams/">Teams</a><a href="/players/">Players</a><a href="/film-room/">Film Room</a><a href="/academy/">Academy</a><a href="/about/">About</a></nav><div class="search" role="search"><input type="search" name="find" placeholder="Find a club, player or cup…" aria-label="Find a club, player or cup" autocomplete="off" spellcheck="false"><div class="results" hidden></div></div></div></header>
+<main id="main" tabindex="-1">
+<div class="wrap first">
+<div class="pagehead"><h1>Replays</h1><p>1,968 real games, redrawn from their data. Press play to see where everyone was, how each goal was made and how fast the scorer was going.</p></div>
+<section class="showreel" id="showcase" data-first="a2016236" aria-label="Goals from one tracked game">
+<div class="reelside"><div class="liveboard"><span data-part="home">&nbsp;</span><b data-part="score">&nbsp;</b><span data-part="away">&nbsp;</span></div><div class="reelmap" data-part="pitch"></div><div class="reelfoot"><button class="clear" type="button" data-part="play">Play</button><span data-part="line">&nbsp;</span></div><dl class="reelstats" data-part="stats"></dl></div>
+<div class="reelinfo"><p class="reelmeta" data-part="meta">&nbsp;</p><h2>The goals</h2><ol class="reelgoals" data-part="goals"></ol><p class="actions"><a class="button bright" data-full href="/replays/">Open the full replay</a></p></div>
+</section>
+<section class="panel" id="allgames"><div class="filters"><fieldset class="switch"><legend>How it was tracked</legend><label><input type="radio" name="kind" value="all" checked><span>All games</span></label><label><input type="radio" name="kind" value="tracked"><span>Every player tracked</span></label><label><input type="radio" name="kind" value="touches"><span>Every touch</span></label></fieldset><label class="quiet">Competition <select id="comp" autocomplete="off"><option value="">All competitions</option></select></label><label class="quiet">Team <select id="club" autocomplete="off"><option value="">All teams</option></select></label></div>
+<p class="note listnote" id="count" role="status">&nbsp;</p><ol class="replaylist" id="list"></ol><p class="more"><button type="button" id="more" hidden>Show more games</button></p></section>
+<section class="explain"><h2>How a game becomes a replay</h2><div><article><h3>Every player tracked</h3><p>Cameras follow all 22 players and the ball. That gives each player’s place several times a second, and from it distance, sprints, top speed and the space around them.</p><p>27 games, 2022 to 2025. In the German ones, stadium cameras saw the whole pitch. In the A-League ones, places were read from the TV picture, so players out of the picture are estimates and are drawn with a dashed outline.</p></article><article><h3>Every touch</h3><p>Analysts note every pass, shot, duel and foul: who, where and when. The ball’s path is real. Players without the ball are drawn where they usually stood, moving with play.</p><p>1,941 games: the whole 2017/18 season in five leagues, the 2018 World Cup and Euro 2016.</p></article><article><h3>Why these games</h3><p>Clubs and leagues sell the data for this season’s games, so nobody may publish it for free. These are the newest games whose data is open to everyone. <a href="/about/#sources">Sources and licenses</a></p></article></div></section>
+</div>
+</main>
+<footer class="site"><div><a class="source" href="https://github.com/statsbomb/open-data"><span>Match data</span><img src="/assets/d1d5c33aad/img/statsbomb.png" width="150" height="24" alt="StatsBomb" loading="lazy"></a><p>Made by Leo Bertolucci. Also uses <a href="/about/#sources">Wyscout, SkillCorner, DFL</a>, openfootball and Wikipedia. Not connected to any league or club. <a href="/about/">How it works</a></p></div></footer>
+<script type="module" src="/assets/d1d5c33aad/replays.js"></script>
+</body>
+</html>
