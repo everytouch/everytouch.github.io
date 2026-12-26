@@ -10670,6 +10670,48 @@ kbd {
 }
 
 /* On paper: the report and nothing else */
+.keeper {
+  grid-column: 1 / -1;
+}
+.keepergrid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 8px 24px;
+  align-items: start;
+  padding: 6px 18px 16px;
+}
+.keepergrid > svg {
+  width: 100%;
+  max-width: 340px;
+  justify-self: center;
+}
+.keepergrid ul {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0 10px;
+  line-height: 1.5;
+}
+.keepergrid h2 small,
+.keeper h2 small {
+  color: var(--soft);
+  font-weight: 600;
+  margin-right: 8px;
+}
+.keepertable :is(th, td) {
+  padding-inline: 0;
+}
+.keepertable th {
+  text-align: left;
+  font-weight: 500;
+}
+.keepertable td {
+  text-align: right;
+}
+@media (max-width: 640px) {
+  .keepergrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media print {
   @page {
     margin: 12mm;

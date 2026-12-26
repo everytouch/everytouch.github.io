@@ -43,6 +43,7 @@ else {
       wide: Math.max(300, room > 900 ? ((room - 20) * 6) / 11 - 28 : room - 28),
       watch: (t) => `${replayURL(asked)}&t=${Math.max(0, Math.round(t) - 8)}`,
       credit: SOURCES[match.source]?.credit ?? '',
+      goalkeepers: mine,
     });
   $('brief').innerHTML = made.html;
   document.title = `${name}, match report: ${document.title.split(': ').at(-1)}`;

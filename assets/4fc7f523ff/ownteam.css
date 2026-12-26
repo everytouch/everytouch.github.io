@@ -1,0 +1,223 @@
+.ownteam {
+  --team: var(--accent);
+}
+.room2 {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px;
+  align-items: start;
+}
+.room2.alone {
+  grid-template-columns: minmax(0, 1fr);
+}
+.room2 + .panel,
+.room2 ~ .split {
+  margin-top: 20px;
+}
+.room2 video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.mapbox .pitch,
+#heat .pitch,
+#stoodMap .pitch {
+  border-radius: 0;
+}
+.people circle {
+  stroke: rgb(255 255 255 / 0.85);
+  stroke-width: 0.35;
+}
+.people circle.ref {
+  stroke-width: 0.2;
+}
+.unseen {
+  fill: rgb(6 22 15 / 0.42);
+}
+.cameraspot {
+  fill: rgb(255 255 255 / 0.75);
+}
+.mapkey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 10px 14px 12px;
+  font-size: var(--t12);
+  color: var(--soft);
+  min-height: 40px;
+}
+.mapkey i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--edge-line);
+}
+.mapkey .toward {
+  margin-left: auto;
+}
+#strip {
+  padding: 4px 14px 6px;
+}
+.playline {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  font-size: 12px;
+  fill: var(--soft);
+}
+.playline .field {
+  fill: var(--wash);
+}
+.playline .theirs {
+  fill: var(--accent);
+  opacity: 0.55;
+}
+.playline .ours {
+  fill: var(--loss);
+  opacity: 0.4;
+}
+.playline .mid {
+  stroke: var(--edge-line);
+}
+.playline .cursor {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.playline .clipmark {
+  fill: var(--accent);
+}
+.playline .clipmark.bad {
+  fill: var(--loss);
+}
+.cliplist li i.good {
+  background: var(--accent);
+}
+.cliplist li i.bad {
+  background: var(--loss);
+}
+.cliplist li small {
+  white-space: normal;
+}
+.stoodgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px;
+  align-items: center;
+  padding: 0 18px 0 0;
+}
+.goalmark {
+  fill: var(--ink);
+}
+.goalmark.against {
+  fill: var(--loss);
+}
+.spells {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spells button {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 9px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.spells li:last-child button {
+  border-bottom: 0;
+}
+.spells button:hover {
+  background: var(--wash);
+}
+.spells button span:last-child {
+  color: var(--soft);
+}
+.room2 ~ .explain {
+  margin-top: 36px;
+}
+/* The public pages have no film: the map comes first, larger, with a clock of its own. */
+.mapplay {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--rule);
+}
+.mapplay .main {
+  min-width: 78px;
+}
+.mapplay input {
+  flex: 1;
+  min-width: 60px;
+  accent-color: var(--accent);
+}
+.mapplay b {
+  min-width: 44px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.maponly + .panel + .split .stackup {
+  gap: 20px;
+}
+.maponly .spells {
+  max-height: 420px;
+  overflow-y: auto;
+}
+#stood + .clipgrid {
+  margin-top: 20px;
+}
+.cliplist li:has(> .momentlink) {
+  display: block;
+  padding: 0;
+}
+.cliplist li > .momentlink {
+  display: grid;
+  grid-template-columns: 46px 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 0;
+  padding: 6px 18px;
+  color: inherit;
+  text-decoration: none;
+}
+.teamnote {
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .mapplay {
+    flex-wrap: wrap;
+  }
+  .mapplay input {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .mapplay b {
+    margin-right: auto;
+    text-align: left;
+  }
+  .room2,
+  .stoodgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stoodgrid {
+    padding: 0 0 12px;
+  }
+}
+
+/* The whole name of the other club, where there is room. */
+#which {
+  max-width: min(100%, 330px);
+}

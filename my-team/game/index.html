@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; frame-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sol SC Florida, the map: Every Touch</title>
+<meta name="description" content="Games of Sol SC Florida as a moving map: where every player in the picture was, twice a second, worked out from our own film.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Sol SC Florida, the map: Every Touch">
+<meta property="og:description" content="Games of Sol SC Florida as a moving map: where every player in the picture was, twice a second, worked out from our own film.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Every Touch">
+<meta property="og:url" content="https://everytouch.github.io/my-team/game/">
+<meta property="og:image" content="https://everytouch.github.io/assets/4fc7f523ff/img/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3d2a">
+<link rel="icon" href="/assets/4fc7f523ff/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/4fc7f523ff/img/icon-180.png">
+<link rel="preload" href="/assets/4fc7f523ff/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/4fc7f523ff/style.css">
+<link rel="modulepreload" href="/assets/4fc7f523ff/teamfilm.js">
+<link rel="modulepreload" href="/assets/4fc7f523ff/site.js">
+<link rel="modulepreload" href="/assets/4fc7f523ff/clubs.js">
+<link rel="modulepreload" href="/assets/4fc7f523ff/shirts.js">
+<link rel="modulepreload" href="/assets/4fc7f523ff/views.js">
+<link rel="modulepreload" href="/assets/4fc7f523ff/pitch.js">
+<link rel="modulepreload" href="/assets/4fc7f523ff/engine.js">
+<link rel="modulepreload" href="/assets/4fc7f523ff/teamplay.js">
+<link rel="stylesheet" href="/assets/4fc7f523ff/ownteam.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div><a href="/" class="name" translate="no">Every Touch</a><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="/replays/">Replays</a><a href="/film-room/">Film Room</a><a href="/analysis/">Analysis</a><a href="/leagues/">Leagues</a><a href="/cups/">Cups</a><a href="/players/">Players</a><a href="/physics-lab/">Physics Lab</a><a href="/about/">About</a><a href="/my-team/" aria-current="page">My team</a></nav><div class="search" role="search"><input type="search" name="find" placeholder="Find a club, player or cup…" aria-label="Find a club, player or cup" autocomplete="off" spellcheck="false"><div class="results" hidden></div></div></div></header>
+<main id="main" tabindex="-1">
+<nav class="tabs" aria-label="My team"><div><a href="/my-team/">Season</a><a href="/my-team/game/" aria-current="page">Map</a><a href="/my-team/goalkeeper/">In goal</a></div></nav><div class="wrap first"><div class="pagehead sided"><div><h1 id="name">The map</h1><p id="about">&nbsp;</p></div><label class="quiet">Game <select id="which" autocomplete="off"><option value="2026-11-01_vs-United-Soccer-Alliance">Nov 1, United Soccer Alliance</option><option value="2026-10-31_vs-IMG">Oct 31, IMG</option><option value="2026-10-18_vs-Tampa-Bay-United">Oct 18, Tampa Bay United</option><option value="2026-10-03_vs-Seminole-United">Oct 3, Seminole United</option><option value="2026-09-27_vs-Jacksonville-FC">Sep 27, Jacksonville FC</option></select></label></div>
+<div class="room2 maponly"><section class="panel mapbox" id="mapBox"><div id="map"></div><p class="mapkey" id="key">&nbsp;</p><div class="mapplay"><button type="button" class="main" id="run" disabled>Play</button><input type="range" id="when" min="0" max="5400" value="0" step="1" disabled aria-label="Time in the game"><b id="minute">1'</b><label class="quiet">Speed <select id="rate" autocomplete="off"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div></section>
+<section class="panel"><header><div><h2>Moments to watch</h2><p class="note" id="spellNote">&nbsp;</p></div><fieldset class="switch" id="end"><legend>Which moments</legend><label id="goalPick"><input type="radio" name="end" value="0"><span>Goals</span></label><label><input type="radio" name="end" value="-1" checked><span>In our third</span></label><label><input type="radio" name="end" value="1"><span>In theirs</span></label></fieldset></header><ol class="spells" id="spells"></ol></section></div>
+<section class="panel" id="stripBox"><header><div><h2>Where the play was</h2><p class="note" id="stripNote">Press anywhere to go there. The marks on top are your clips.</p></div></header><div id="playStrip"></div></section>
+<div class="split fits"><section class="panel"><header><div><h2>Where they stood</h2><p class="note" id="heatNote">&nbsp;</p></div><fieldset class="switch" id="who"><legend>Whose places</legend><label><input type="radio" name="who" value="us" checked><span>Us</span></label><label><input type="radio" name="who" value="them"><span>Them</span></label><label><input type="radio" name="who" value="keeper"><span>Our goalkeeper</span></label></fieldset></header><div id="heat"></div></section>
+<div class="stackup"><section class="panel briefsays"><header><h2>What the film shows</h2></header><ul id="says"></ul></section>
+<section class="panel"><header><div><h2>How we stood</h2><p class="note" id="shapeNote">&nbsp;</p></div></header><div class="scroller" tabindex="0" role="region" aria-label="How we stood"><table class="data" id="shape"></table></div></section></div></div>
+<section class="explain"><h2>How the map is made</h2><div><article><h3>From film to map</h3><p>One camera filmed the game and turned with the play. The pitch lines tell where it pointed. Software finds every person in the picture, and the shirt color says which team.</p></article><article><h3>How exact it is</h3><p>Near the camera, places are good to about half a meter. On the far side it can be two or three. The dark part of the map is what the camera did not see, and nobody is guessed there. The ball is not followed.</p></article><article><h3>No film, no names</h3><p>These are young players, so nobody is named and the film is not shown. No running distances or speeds are claimed, because players leave the picture.</p></article></div></section></div>
+</main>
+<footer class="site"><div><a class="source" href="https://github.com/statsbomb/open-data"><span>Match data</span><img src="/assets/4fc7f523ff/img/statsbomb.png" width="150" height="24" alt="StatsBomb" loading="lazy"></a><p>Made by Leo Bertolucci. Also uses <a href="/about/#sources">Wyscout, SkillCorner, DFL</a>, openfootball and Wikipedia. Not connected to any league or club. <a href="/about/">How it works</a></p></div></footer>
+<script type="module" src="/assets/4fc7f523ff/teamfilm.js"></script>
+</body>
+</html>

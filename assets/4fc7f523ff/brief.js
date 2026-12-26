@@ -6,6 +6,7 @@ import { kits, readable } from './discs.js';
 import { clubTag, day, esc, LONG } from './views.js';
 import { whose } from './clubs.js';
 import { REAL } from './danger.js';
+import { keeperPanel, keeperTable, keepers } from './keeper.js';
 
 const SIDES = ['home', 'away'],
   other = (s) => (s === 'home' ? 'away' : 'home'),
@@ -197,7 +198,12 @@ export function playerRows(m, data, running) {
 }
 
 /** The whole report. running(id): distance, sprints and top speed, when every player was tracked. */
-export function brief(data, danger, model, { running, credit = '', head = '', wide = 640, watch } = {}) {
+export function brief(
+  data,
+  danger,
+  model,
+  { running, credit = '', head = '', wide = 640, watch, goalkeepers = false } = {},
+) {
   const m = measure(data, danger, model),
     { match, team, shots } = m,
     lacks = LACKS[match.source] ?? match.lacks ?? [],
@@ -246,6 +252,8 @@ export function brief(data, danger, model, { running, credit = '', head = '', wi
       ? 'the whole match'
       : `the first ${Math.round(u / 60)} minutes, until the line-up changed`;
   };
+  // Goalkeepers get a report of their own in a match somebody brings, when it says how the shots ended.
+  const guards = goalkeepers && !lacks.includes('target') ? SIDES.flatMap((s) => keepers(m, data, s)) : [];
   const html = `<article class="brief" style="--home:${tint[0]};--away:${tint[1]}">
 <header class="briefhead">${head}<h1><span>${clubTag(esc(name.home), 28)}</span><b>${match.homeScore} – ${match.awayScore}</b><span>${clubTag(esc(name.away), 28)}</span></h1><p>${[match.competition, match.date && day(match.date, LONG), match.stadium].filter(Boolean).map(esc).join(', ')}</p></header>
 <div class="briefgrid">
@@ -271,6 +279,7 @@ ${top.length ? `<section class="panel"><header><div><h2>Best chances</h2><p clas
   )}</div></section>
 <section class="panel span2"><header><div><h2>Who passed to whom</h2><p class="note">Each circle sits where that player passed and received on average, moved a little where two would overlap. Thicker lines mean more passes. Attacking to the right.</p></div></header><div class="pairs2 onecol">${pair((s) => `${passSheet(nets[s], `${whose(name[s])} passing`)}<figcaption><b>${esc(name[s])}</b> ${until(s)}${nets[s].pairs[0] ? `. Most passes: ${nets[s].pairs[0].ids.map((i) => esc(who.get(i).shortName)).join(' and ')}, ${nets[s].pairs[0].n}` : ''}</figcaption>`)}</div></section>
 <section class="panel span2 briefsheet"><header><div><h2>Every player</h2><p class="note">The highest number in each column is bold. Point at a heading to see what it means.</p></div></header>${SIDES.map(table).join('')}</section>
+${guards.map((k) => keeperPanel(k, { tip: tipOf })).join('')}
 <section class="panel span2 facts briefnotes"><header><h2>How it was counted</h2></header><dl>${ROWS.filter(
     (r) => !lacks.includes(r[5]),
   )
@@ -279,11 +288,11 @@ ${top.length ? `<section class="panel"><header><div><h2>Best chances</h2><p clas
       '',
     )}</dl><p>${m.xgIs === 'theirs' ? 'Expected goals come from the source.' : 'Expected goals come from our own model, tested on games it had not seen. <a href="/about/#accuracy">How accurate it is</a>.'}${lacks.length ? ' This source does not record tackles, saves or corners, so those rows are left out.' : ''} ${credit}</p></section>
 </div></article>`;
-  return { html, m, cols, lines };
+  return { html, m, cols, lines, guards };
 }
 
 /** The report's numbers for a spreadsheet: the teams, then every player. */
-export function briefTable({ m, cols, lines }) {
+export function briefTable({ m, cols, lines, guards = [] }) {
   const { match, team } = m,
     lacks = LACKS[match.source] ?? match.lacks ?? [];
   return [
@@ -309,5 +318,6 @@ export function briefTable({ m, cols, lines }) {
         ...values.map((v, i) => (v === null ? null : Number(v.toFixed(cols[i][2])))),
       ]),
     ),
+    ...(guards.length ? [[], ...keeperTable(guards)] : []),
   ];
 }

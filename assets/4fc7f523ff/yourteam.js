@@ -9,6 +9,7 @@ import { measure } from './measure.js';
 import { laneSheet, partSheet, runSheet, shotSquares } from './draw.js';
 import { loadAll } from './locker.js';
 import { save, toCSV } from './csv.js';
+import { keeperPanel, keeperTable, keepers, together } from './keeper.js';
 
 const SAMPLE = param('sample') === '1',
   other = (s) => (s === 'home' ? 'away' : 'home'),
@@ -254,6 +255,15 @@ function draw(team, list, measured, per) {
           `<tr><th scope="row"><small>${p.number ?? ''}</small>${esc(p.short)}</th>${cols.map((c) => `<td>${put(value(p, c), places(c))}</td>`).join('')}</tr>`,
       )
       .join('')}</tbody>`;
+  // The goalkeepers, each over all their matches. The example is an open tournament, where goalkeepers are left out.
+  const guards = new Map();
+  if (!SAMPLE)
+    for (const g of games)
+      if (!g.m.match.lacks?.includes('target'))
+        for (const k of keepers(g.m, g.data, g.s)) guards.set(k.name, [...(guards.get(k.name) ?? []), k]);
+  const guarded = [...guards.values()].map(together).sort((a, b) => b.minutes - a.minutes);
+  $('keepers').innerHTML = guarded.map((k) => keeperPanel(k)).join('');
+  $('keepers').hidden = !guarded.length;
   $('save').onclick = () =>
     save(
       `${team}, ${n} matches.csv`,
@@ -289,6 +299,7 @@ function draw(team, list, measured, per) {
         [],
         ['Player', 'Number', ...cols.map(([label]) => label)],
         ...crew.map((p) => [p.name, p.number ?? null, ...cols.map(([, f, d]) => Number((f(p) ?? 0).toFixed(d)))]),
+        ...(guarded.length ? [[], ...keeperTable(guarded)] : []),
       ]),
     );
 }
