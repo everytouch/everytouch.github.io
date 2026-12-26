@@ -75,9 +75,8 @@ else {
 
 function draw(rounds, round, t) {
   if (info.folder === 'academy') {
-    const menu = document.querySelector('header.site nav');
-    menu.querySelector('[aria-current]')?.removeAttribute('aria-current');
-    menu.querySelector('[href="/academy/"]')?.setAttribute('aria-current', 'page');
+    $('nav').querySelector('[aria-current]')?.removeAttribute('aria-current');
+    $('nav').querySelector('[href="/film-room/"]')?.setAttribute('aria-current', 'page');
   }
   const last = t.games.at(-1),
     legs = t.games.length > 1,

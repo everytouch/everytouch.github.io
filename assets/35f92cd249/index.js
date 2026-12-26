@@ -2,12 +2,11 @@
 // The day number picks today's match from the tracked games, so everyone gets the same one until midnight.
 import {
   $,
-  LEAGUE_ORDER,
   NOW_LEAGUES,
   REPLAY_COMPS,
+  clubMenu,
   clubURL,
   getJSON,
-  h,
   leagueName,
   matchURL,
   myClub,
@@ -27,25 +26,20 @@ const now = new Date(),
 const dayNumber = (d) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 
 // ---------- Your club: its latest season, its last match, and all its seasons ----------
-const picker = $('myclub');
+const picker = $('myclub'),
+  empty = $('mine').innerHTML;
 let turn = 0;
 async function showClub() {
   const name = myClub(),
     mine = ++turn,
     W = await whereabouts().catch(() => null);
   if (!W || mine !== turn) return;
-  if (picker.options.length === 1) {
-    const by = Map.groupBy([...W.clubs], ([, s]) => s[0].league);
-    picker.append(
-      ...LEAGUE_ORDER.filter((l) => by.has(l)).map((l) =>
-        h('optgroup', { label: leagueName(l) }, ...by.get(l).map(([c]) => new Option(c, c))),
-      ),
-    );
-  }
+  if (picker.options.length === 1) await clubMenu(picker, name);
+  if (mine !== turn) return;
   const spells = W.clubs.get(name);
   picker.value = spells ? name : '';
   if (!spells) {
-    $('mine').hidden = true;
+    $('mine').innerHTML = empty;
     return;
   }
   // Its latest season with dated matches. A few leagues have seasons with a table only.
@@ -59,7 +53,7 @@ async function showClub() {
     here = playing ? now[playing].clubs.findIndex((c) => c.team === name) : -1;
   if (mine !== turn) return;
   const tile = (href, title, line, small) =>
-      `<a href="${href}"><b>${title}</b><span>${line}</span><small>${small}</small></a>`,
+      `<a href="${href}"><small>${title}</small><b>${line}</b><small>${small}</small></a>`,
     every = tile(
       clubURL(name),
       league ? 'Every season' : clubTag(name, 24),
@@ -68,7 +62,6 @@ async function showClub() {
     );
   if (!league) {
     $('mine').innerHTML = every;
-    $('mine').hidden = false;
     return;
   }
   const d = await getJSON(`data/seasons/${league}-${season}.json`).catch(() => null);
@@ -106,12 +99,12 @@ async function showClub() {
       `${r.home ? 'Home' : 'Away'}, ${day(m.date)}`,
     ) +
     every;
-  $('mine').hidden = false;
 }
 picker.onchange = () => {
-  setMyClub(picker.value);
+  setMyClub(picker.value || null);
   showClub();
 };
+document.addEventListener('myclub', showClub); // picked in the bar at the top
 showClub();
 
 // ---------- On this day ----------
@@ -128,7 +121,7 @@ if (list) {
   createShowcase(root)
     .open(g.id, `${REPLAY_COMPS[g.comp]}, ${day(g.date, { day: 'numeric', month: 'long', year: 'numeric' })}`)
     .then(() => {
-      for (const a of document.querySelectorAll('.pitchline [data-full]')) a.href = replayURL(g.id);
+      for (const a of root.querySelectorAll('[data-full]')) a.href = replayURL(g.id);
     })
     .catch(() => {});
 }

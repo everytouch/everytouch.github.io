@@ -2,8 +2,6 @@ import {
   $,
   h,
   club,
-  lineColor,
-  matchColors,
   getJSON,
   show,
   param,
@@ -212,8 +210,8 @@ async function start(data) {
       return [p.id, { row, now: row.insertCell() }];
     }),
   );
-  // Charts use the colors of the circles on the pitch, unless one is too pale to see on white.
-  const bars = readable(dressed, matchColors(clubs.home, clubs.away, lineColor)),
+  // Charts use the colors of the circles on the pitch, lightened where they would be lost on the panel.
+  const bars = readable(dressed),
     compare = [
       ['Dangerous attacks', 'dangerous', 0, ''],
       ['Distance run', 'distance', 1, ' km'],

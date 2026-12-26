@@ -10,6 +10,7 @@ import {
   hasPage,
   leagueName,
   leagueURL,
+  look,
   plain,
   playerURL,
   replayURL,
@@ -17,6 +18,8 @@ import {
   seasonURL,
   shirtSVG,
   slug,
+  textOn,
+  tight,
   unpackLeague,
   years,
 } from './clubs.js';
@@ -88,6 +91,26 @@ export function statOptions(select, stats) {
       h('optgroup', { label: g }, ...stats.filter((s) => s.group === g).map((s) => new Option(s.label, s.key))),
     );
 }
+/** The frame in a club's colors. wear.js reads them before the next page is drawn. */
+function dress(name) {
+  const kit = name && look(name),
+    colors = kit && [kit[1], kit[2] === kit[1] ? '#ffd83d' : kit[2], textOn(kit[1])];
+  if (colors) localStorage.setItem('mykit', JSON.stringify(colors));
+  else localStorage.removeItem('mykit');
+  ['--club', '--club-trim', '--club-on'].forEach((v, i) =>
+    colors
+      ? document.documentElement.style.setProperty(v, colors[i])
+      : document.documentElement.style.removeProperty(v),
+  );
+  showWearer(name);
+}
+const wearing = $('wear'),
+  plainWearer = wearing.innerHTML;
+function showWearer(name) {
+  if (!name) wearing.innerHTML = plainWearer;
+  else wearing.replaceChildren(made(shirtSVG(name, 18)), h('span', { textContent: tight(name) }));
+  wearing.title = name ? 'Your club' : 'Pick your club, and the site wears its colors';
+}
 /** The visitor's own club, kept only in their browser. */
 export const myClub = () => {
   try {
@@ -101,6 +124,7 @@ export const setMyClub = (name) => {
   try {
     if (name) localStorage.setItem('myclub', name);
     else localStorage.removeItem('myclub');
+    dress(name);
   } catch {
     /* private windows may not keep it */
   }
@@ -181,21 +205,22 @@ function openView() {
     else a.removeAttribute('aria-current');
   }
 }
-// On a phone the sections sit behind a button.
+// On a phone the less used sections sit behind a button.
 {
   const button = $('menu'),
-    header = button.closest('header'),
+    rail = $('nav'),
     open = (on) => {
-      header.classList.toggle('open', on);
+      rail.classList.toggle('open', on);
       button.setAttribute('aria-expanded', on);
-      button.textContent = on ? 'Close' : 'Menu';
+      button.lastElementChild.textContent = on ? 'Close' : 'More';
     };
-  button.onclick = () => open(!header.classList.contains('open'));
-  header.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !header.classList.contains('open')) return;
+  button.onclick = () => open(!rail.classList.contains('open'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !rail.classList.contains('open')) return;
     open(false);
     button.focus();
   });
+  document.addEventListener('click', (e) => rail.classList.contains('open') && !rail.contains(e.target) && open(false));
 }
 // On a phone the tabs run past the edge, so bring the chosen one into sight.
 const showTab = () => {
@@ -214,11 +239,64 @@ if (views.length) {
 }
 showTab();
 
+// ---------- Your club, on every page ----------
+/** Every club in a menu, by the league it was last in. */
+export async function clubMenu(select, chosen) {
+  const { clubs } = await whereabouts(),
+    by = Map.groupBy([...clubs], ([, spells]) => spells[0].league);
+  select.append(
+    ...LEAGUE_ORDER.filter((l) => by.has(l)).map((l) =>
+      h('optgroup', { label: leagueName(l) }, ...by.get(l).map(([c]) => new Option(c, c, false, c === chosen))),
+    ),
+  );
+}
+{
+  const saved = myClub();
+  showWearer(saved);
+  if (saved && !localStorage.getItem('mykit')) dress(saved); // chosen before the frame had colors
+  let panel;
+  const open = async (on) => {
+    wearing.setAttribute('aria-expanded', on);
+    panel?.remove();
+    panel = null;
+    if (!on) return;
+    const select = h('select', { ariaLabel: 'Your club' }, new Option('No club', '')),
+      link = h('a', { className: 'link', textContent: 'Open its page' }),
+      follow = (name) => {
+        link.hidden = !name;
+        if (name) link.href = clubURL(name);
+      };
+    panel = h(
+      'div',
+      { className: 'wearbox' },
+      h('p', { textContent: 'The site wears your club’s colors. It is remembered in this browser only.' }),
+      select,
+      link,
+    );
+    wearing.after(panel);
+    follow(myClub());
+    select.onchange = () => {
+      setMyClub(select.value || null);
+      follow(select.value);
+      document.dispatchEvent(new CustomEvent('myclub'));
+    };
+    select.focus();
+    await clubMenu(select, myClub()).catch(() => select.replaceChildren(new Option('The list did not load')));
+  };
+  wearing.onclick = () => open(!panel);
+  document.addEventListener('click', (e) => panel && !e.target.closest('.wearer') && open(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !panel) return;
+    open(false);
+    wearing.focus();
+  });
+}
+
 // ---------- Search ----------
 const search = document.querySelector('.search'),
   box = search.querySelector('input'),
   results = search.querySelector('.results');
-if (box.clientWidth < 230) box.placeholder = 'Search'; // the long hint would be cut off here
+if (box.clientWidth < 250) box.placeholder = 'Search'; // the long hint would be cut off here
 /** Pages people look for by what they do. [name, address, other words for it] */
 const PLACES = [
   ['Find a player', '/analysis/players/', 'scout scouting recruitment shortlist transfer signing fit'],

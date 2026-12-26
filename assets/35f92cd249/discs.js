@@ -1,6 +1,6 @@
 // One circle per player, used on every moving map: the team's color with the shirt number inside.
 // A name shows only for the player on the ball, the one picked and the one pointed at.
-import { look, textOn } from './clubs.js';
+import { look, onDark, textOn } from './clubs.js';
 import { el } from './pitch.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)),
@@ -11,8 +11,13 @@ export function kits(home, away) {
     [, b, second] = look(away);
   return [a, far(a, b) >= 130 ? b : far(a, second) >= 130 ? second : far(a, '#ffffff') > 200 ? '#ffffff' : '#13211b'];
 }
-/** The same colors for charts on white. A color too pale for that is swapped for the one in `plan`. */
-export const readable = (colors, plan) => {
+/** The same colors for charts on the dark panels: lightened where they would be lost, and kept apart. */
+export const readable = (colors) => {
+  const [a, b] = colors.map(onDark);
+  return [a, far(a, b) > 110 ? b : ['#dfe6ec', '#8ea2b5', '#f0a35e'].find((c) => far(a, c) > 150)];
+};
+/** For a printed report, on white. A color too pale for that is swapped for the one in `plan`. */
+export const onPaper = (colors, plan) => {
   const [a, b] = colors.map((c, i) => (far(c, '#ffffff') > 150 && far(c, colors[1 - i]) > 90 ? c : plan[i]));
   return [a, far(a, b) > 110 ? b : ['#1d4e89', '#13211b', '#c0561a'].find((c) => far(a, c) > 150)];
 };

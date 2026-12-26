@@ -99,7 +99,7 @@ function start(book) {
     $('count').textContent = list.length
       ? state.short
         ? `${list.length} on your shortlist, compared with players in their own position.`
-        : `${list.length} of ${book.size(state.pos)} ${PLURAL(state.pos).toLowerCase()}, best fit first. A darker square is better for that position.${shaky.length ? ` ${shaky.map((k) => quality(k).label).join(' and ')} changes a lot from game to game, so do not lean on it.` : ''}`
+        : `${list.length} of ${book.size(state.pos)} ${PLURAL(state.pos).toLowerCase()}, best fit first. A brighter square is better for that position.${shaky.length ? ` ${shaky.map((k) => quality(k).label).join(' and ')} changes a lot from game to game, so do not lean on it.` : ''}`
       : state.short
         ? 'Your shortlist is empty. Press a star to add a player.'
         : 'Nobody fits these limits. Try a higher age or fewer minutes.';

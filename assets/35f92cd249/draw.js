@@ -27,7 +27,7 @@ export function shotSheet(shots, label) {
   );
 }
 
-/** A season of shots, gathered into squares of 5 yards: a bigger circle means more shots from there, a darker one better chances. shots: [{ x, y, xg }] */
+/** A season of shots, gathered into squares of 5 yards: a bigger circle means more shots from there, a brighter one better chances. shots: [{ x, y, xg }] */
 export function shotSquares(shots, label) {
   const bins = new Map();
   for (const s of shots) {
@@ -203,7 +203,7 @@ export function runSheet(list, label, W = 640) {
   return frame(`0 0 ${W} ${H}`, label, 'partsheet runsheet', out);
 }
 
-/** Where somebody touched the ball: 12 by 8 squares, darker is more. code: one character a square, from engine/scouting.mjs */
+/** Where somebody touched the ball: 12 by 8 squares, brighter is more. code: one character a square, from engine/scouting.mjs */
 export function touchSheet(code, label) {
   const squares = Array.from(code, (c, i) => {
     const v = (c.charCodeAt(0) - 48) / 40;

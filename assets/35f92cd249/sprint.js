@@ -8,7 +8,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
     sorry($('sprintpanel'));
     throw new Error('sprints');
   });
-const INK = ['#0b6b45', '#1f6fd1'],
+const INK = ['#4fd39a', '#7db0ea'],
   SPOT = ['#ffd83d', '#ffffff'],
   n1 = (v) => v.toFixed(1);
 let run = [data.shown[0]],
@@ -116,10 +116,10 @@ const chart = createView($('curve'), (ctx, w, h) => {
       ctx.font = `${weight} ${size}px Archivo, Arial, sans-serif`;
     };
   font();
-  ctx.fillStyle = '#56645d';
+  ctx.fillStyle = '#a3b3c2';
   ctx.textAlign = 'right';
   for (let v = 0; v <= 10; v += 2) {
-    ctx.strokeStyle = v ? '#dfe5e1' : '#aeb9b2';
+    ctx.strokeStyle = v ? '#2a3848' : '#4a5d70';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(L, Y(v));
@@ -166,7 +166,7 @@ const chart = createView($('curve'), (ctx, w, h) => {
       const v = law(r, now),
         a = push(r, now),
         half = 0.75;
-      ctx.strokeStyle = '#13211b';
+      ctx.strokeStyle = '#edf2f7';
       ctx.lineWidth = 2;
       ctx.beginPath();
       const from = Math.max(-now, -half, -v / Math.max(a, 1e-9)),
@@ -184,7 +184,7 @@ const chart = createView($('curve'), (ctx, w, h) => {
     ctx.stroke();
     if (run.length > 1) {
       font(700, 13);
-      ctx.fillStyle = '#13211b';
+      ctx.fillStyle = '#edf2f7';
       const x = X(r.time) - 6,
         y = Y(law(r, r.time)),
         above = law(r, r.time) >= law(run[1 - i], Math.min(r.time, run[1 - i].time));

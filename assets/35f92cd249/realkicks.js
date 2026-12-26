@@ -163,9 +163,9 @@ const asked = Number(param('kick'));
 open(Number.isInteger(asked) && data.shown[asked] ? asked : 0);
 
 /* ---------- All the kicks together ---------- */
-const INK = '#13211b',
-  SOFT = '#56645d',
-  DOT = '#0b6b45';
+const INK = '#edf2f7',
+  SOFT = '#a3b3c2',
+  DOT = '#4fd39a';
 /** A cloud of dots that can be pointed at. put(w, h) gives [{ x, y, k }] and paints everything behind them. */
 function cloud(id, tip, put, say) {
   let near = null,
@@ -221,7 +221,7 @@ const text = (ctx, s, x, y, align = 'center', color = SOFT) => {
     ctx.fillText(s, x, y);
     ctx.textAlign = 'left';
   },
-  rule = (ctx, x, y, u, v, color = '#dfe5e1', wide = 1) => {
+  rule = (ctx, x, y, u, v, color = '#2a3848', wide = 1) => {
     ctx.strokeStyle = color;
     ctx.lineWidth = wide;
     ctx.beginPath();
@@ -252,7 +252,7 @@ cloud(
     const most = Math.max(...bins.values()),
       up = Math.min(9, (base - 34) / most),
       mid = data.sum.g[1];
-    rule(ctx, 16, base + 5, w - 16, base + 5, '#aeb9b2');
+    rule(ctx, 16, base + 5, w - 16, base + 5, '#4a5d70');
     for (let g = lo; g <= hi; g++)
       text(
         ctx,
@@ -279,7 +279,7 @@ cloud(
       Y = (c) => h - 40 - (c / 0.45) * (h - 62),
       [a, b] = data.sum.drag;
     for (let c = 0; c <= 0.4001; c += 0.1) {
-      rule(ctx, L, Y(c), w - 14, Y(c), c ? '#dfe5e1' : '#aeb9b2');
+      rule(ctx, L, Y(c), w - 14, Y(c), c ? '#2a3848' : '#4a5d70');
       text(ctx, c ? c.toFixed(1) : '0', L - 8, Y(c) + 4, 'right');
     }
     for (let l = 0; l <= 0.4001; l += 0.1) text(ctx, l ? l.toFixed(1) : '0', X(l), h - 22);

@@ -162,7 +162,7 @@ export const zoneAt = (place, n, r) =>
         : place <= r.cup
           ? 'cl'
           : '';
-/** One square for each place in the table, darker the more often the club ends there. places: [0.42, 0.2, …] from first to last. */
+/** One square for each place in the table, brighter the more often the club ends there. places: [0.42, 0.2, …] from first to last. */
 export function strip(places, rules) {
   const n = places.length,
     top = places.indexOf(Math.max(...places)) + 1;

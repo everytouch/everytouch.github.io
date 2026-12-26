@@ -210,7 +210,7 @@ function draw(team, list, measured, per) {
       .reverse()
       .map((g) => {
         const r = result(g);
-        return `<tr><td>${g.match.date ? day(g.match.date, { day: 'numeric', month: 'short' }) : '–'}</td><th scope="row">${esc(g.against)} <small>${g.s}</small></th><td><b>${score(g).join('–')}</b> <span class="wdl ${r}">${r}</span></td><td>${put(g.us.xg)}–${put(g.them.xg)}</td><td>${g.us.shots}–${g.them.shots}</td><td>${percent(g.us.possession)}</td><td>${g.m.match.lacks?.includes('press') ? '–' : put(g.us.ppda)}</td><td>${g.us.boxed}–${g.them.boxed}</td><td>${link(g)}</td></tr>`;
+        return `<tr><td>${g.match.date ? day(g.match.date, { day: 'numeric', month: 'short' }) : '–'}</td><th scope="row">${esc(g.against)} <small>${g.s}</small></th><td><b>${score(g).join('–')}</b> <span class="wl ${r}">${r}</span></td><td>${put(g.us.xg)}–${put(g.them.xg)}</td><td>${g.us.shots}–${g.them.shots}</td><td>${percent(g.us.possession)}</td><td>${g.m.match.lacks?.includes('press') ? '–' : put(g.us.ppda)}</td><td>${g.us.boxed}–${g.them.boxed}</td><td>${link(g)}</td></tr>`;
       })
       .join(
         '',

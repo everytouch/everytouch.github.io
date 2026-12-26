@@ -2,7 +2,7 @@
 // brief() makes the HTML from an unpacked match. The page for open games and the match desk both use it.
 import { measure } from './measure.js';
 import { chanceSheet, laneSheet, metres, passSheet, shotSheet } from './draw.js';
-import { kits, readable } from './discs.js';
+import { kits, onPaper, readable } from './discs.js';
 import { clubTag, day, esc, LONG } from './views.js';
 import { whose } from './clubs.js';
 import { REAL } from './danger.js';
@@ -208,7 +208,9 @@ export function brief(
     { match, team, shots } = m,
     lacks = LACKS[match.source] ?? match.lacks ?? [],
     name = { home: match.homeShort, away: match.awayShort },
-    tint = readable(kits(name.home, name.away), ['#0b6b45', '#b8352a']),
+    shirts = kits(name.home, name.away),
+    tint = readable(shirts),
+    ink = onPaper(shirts, ['#0b6b45', '#b8352a']), // for the printed page
     minute = minuteIn(match),
     who = new Map(data.players.map((p) => [p.id, p])),
     show = (v, d, unit = '') =>
@@ -254,7 +256,7 @@ export function brief(
   };
   // Goalkeepers get a report of their own in a match somebody brings, when it says how the shots ended.
   const guards = goalkeepers && !lacks.includes('target') ? SIDES.flatMap((s) => keepers(m, data, s)) : [];
-  const html = `<article class="brief" style="--home:${tint[0]};--away:${tint[1]}">
+  const html = `<article class="brief" style="--home-lit:${tint[0]};--away-lit:${tint[1]};--home-paper:${ink[0]};--away-paper:${ink[1]}">
 <header class="briefhead">${head}<h1><span>${clubTag(esc(name.home), 28)}</span><b>${match.homeScore} – ${match.awayScore}</b><span>${clubTag(esc(name.away), 28)}</span></h1><p>${[match.competition, match.date && day(match.date, LONG), match.stadium].filter(Boolean).map(esc).join(', ')}</p></header>
 <div class="briefgrid">
 <section class="panel briefsays span2"><header><h2>In short</h2></header><ul>${said.map((s) => `<li>${s}</li>`).join('')}</ul></section>

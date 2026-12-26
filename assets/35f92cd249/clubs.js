@@ -269,8 +269,6 @@ export const FULL = {
 };
 export const fullName = (club) => FULL[club] ?? club;
 export const INK = '#13211b';
-export const color = (club) => (look(club)[1] === '#ffffff' ? '#b9c1cc' : look(club)[1]);
-export const lineColor = (club) => look(club)[4] ?? look(club)[1];
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const light = (hex) => {
   const [r, g, b] = rgb(hex).map((c) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
@@ -289,12 +287,30 @@ export const textOn = (hex) => {
     ink = contrast(hex, INK);
   return Math.max(white, ink) < 4.5 && contrast(hex, '#000000') > white ? '#000000' : ink > white ? INK : '#ffffff';
 };
+const PANEL = '#18222f';
+/** A color as it is, or lightened just enough to show up on the dark panels. */
+export const onDark = (hex) => {
+  for (let k = 0; ; k += 0.06) {
+    const mixed = `#${rgb(hex)
+      .map((v) =>
+        Math.round(v + (255 - v) * k)
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')}`;
+    if (k >= 1 || contrast(mixed, PANEL) >= 3.2) return mixed;
+  }
+};
+/** A club's color as a filled box. Pure white is toned down, so it does not glow. */
+export const color = (club) => (look(club)[1] === '#ffffff' ? '#dfe6ec' : look(club)[1]);
+/** A club's color as a line or a bar on a panel. */
+export const lineColor = (club) => onDark(color(club));
 /** Two colors for a match. If the clubs look alike, the away side gets a neutral one. */
-export function matchColors(home, away, pick = color) {
+export function matchColors(home, away, pick = lineColor) {
   const a = pick(home),
     b = pick(away),
-    gap = Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));
-  return [a, gap > 110 ? b : light(a) < 0.12 ? '#8592a3' : '#26323f'];
+    far = (x) => Math.hypot(...rgb(a).map((v, i) => v - rgb(x)[i])) > 110;
+  return [a, [b, '#dfe6ec', '#8ea2b5'].find(far) ?? '#5e7083'];
 }
 
 export const plain = (s) =>
@@ -445,7 +461,7 @@ export function shirtSVG(club, size = 20) {
     body = pattern === 'body' ? second : main,
     sleeve = pattern === 'sleeves' ? second : body,
     trim = pattern === 'collar' ? second : pattern === 'body' ? main : sleeve;
-  return `<span class="shirt" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24"><path fill="${sleeve}" d="M8 3 3 5.4.8 11l4.2 1.6V21h14v-8.4l4.2-1.6L21 5.4 16 3z"/><path fill="${body}" d="M6 4.2V21h12V4.2L16 3H8z"/>${pattern === 'halves' ? `<path fill="${second}" d="M12 3.6 16 3l2 1.2V21h-6z"/>` : pattern === 'hoops' ? `<path fill="${second}" d="M6 7.2h12v2.9H6zM6 13h12v2.9H6zM6 18.8h12V21H6z"/>` : ''}${pattern === 'stripes' ? `<path fill="${second}" d="M8 3h1.9v18H8zM14.1 3H16v18h-1.9zM11.1 4.6h1.8V21h-1.8z"/>` : ''}<path fill="none" stroke="${trim}" stroke-width="1.6" d="M8.4 3.2c1 2.6 6.2 2.6 7.2 0"/><path fill="none" stroke="${INK}" stroke-opacity=".45" stroke-width=".9" stroke-linejoin="round" d="M8 3 3 5.4.8 11l4.2 1.6V21h14v-8.4l4.2-1.6L21 5.4 16 3c-1 2.4-7 2.4-8 0z"/></svg></span>`;
+  return `<span class="shirt" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24"><path fill="${sleeve}" d="M8 3 3 5.4.8 11l4.2 1.6V21h14v-8.4l4.2-1.6L21 5.4 16 3z"/><path fill="${body}" d="M6 4.2V21h12V4.2L16 3H8z"/>${pattern === 'halves' ? `<path fill="${second}" d="M12 3.6 16 3l2 1.2V21h-6z"/>` : pattern === 'hoops' ? `<path fill="${second}" d="M6 7.2h12v2.9H6zM6 13h12v2.9H6zM6 18.8h12V21H6z"/>` : ''}${pattern === 'stripes' ? `<path fill="${second}" d="M8 3h1.9v18H8zM14.1 3H16v18h-1.9zM11.1 4.6h1.8V21h-1.8z"/>` : ''}<path fill="none" stroke="${trim}" stroke-width="1.6" d="M8.4 3.2c1 2.6 6.2 2.6 7.2 0"/><path fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width=".9" stroke-linejoin="round" d="M8 3 3 5.4.8 11l4.2 1.6V21h14v-8.4l4.2-1.6L21 5.4 16 3c-1 2.4-7 2.4-8 0z"/></svg></span>`;
 }
 const TIGHT = {
   'Paris Saint-Germain': 'Paris SG',

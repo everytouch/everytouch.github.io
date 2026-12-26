@@ -62,8 +62,8 @@ export function timeline(m, { title = '', total: length = 0 } = {}) {
     names = [m.homeShort, m.awayShort],
     s = spells(goals, total),
     colors = matchColors(...names.map((n) => (hasColors(n) ? n : '')));
-  if (!hasColors(names[0])) colors[0] = '#4c6b5d';
-  if (!hasColors(names[1])) colors[1] = colors[0] === '#8592a3' ? '#26323f' : '#8592a3';
+  if (!hasColors(names[0])) colors[0] = '#6f9c86';
+  if (!hasColors(names[1])) colors[1] = colors[0] === '#8ea2b5' ? '#dfe6ec' : '#8ea2b5';
   const say = [
       s.home && `${names[0]} ahead for ${plural(s.home)}`,
       s.away && `${names[1]} ahead for ${plural(s.away)}`,

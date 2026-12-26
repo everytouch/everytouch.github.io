@@ -9,7 +9,7 @@ const box = $('code'),
   nums = $('nums'),
   calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
   GOAL = 23,
-  INK = ['#0b6b45', '#1f6fd1', '#a8570a'],
+  INK = ['#4fd39a', '#7db0ea', '#f0a35e'],
   esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 let which = 'kick',
   flight = null,
@@ -302,10 +302,10 @@ const chart = createView($('graph'), (ctx, w, h) => {
     B = 28,
     X = (v) => L + ((v - x0) / (x1 - x0)) * (w - L - 14),
     Y = (v) => h - B - ((v - y0) / (y1 - y0)) * (h - T - B);
-  ctx.fillStyle = '#56645d';
+  ctx.fillStyle = '#a3b3c2';
   ctx.textAlign = 'right';
   for (let v = y0; v <= y1 + sy / 2; v += sy) {
-    ctx.strokeStyle = Math.abs(v) < sy / 1e6 ? '#aeb9b2' : '#dfe5e1';
+    ctx.strokeStyle = Math.abs(v) < sy / 1e6 ? '#4a5d70' : '#2a3848';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(L, Y(v));
@@ -331,7 +331,7 @@ const chart = createView($('graph'), (ctx, w, h) => {
       ctx.stroke();
       left += 20;
     }
-    ctx.fillStyle = '#13211b';
+    ctx.fillStyle = '#edf2f7';
     ctx.fillText(name, left, 13);
     left += ctx.measureText(name).width + 18;
   });
@@ -341,7 +341,7 @@ const chart = createView($('graph'), (ctx, w, h) => {
       const p = l.reduce((a, b) => (Math.abs(X(b[0]) - hover) < Math.abs(X(a[0]) - hover) ? b : a));
       if (!spot) {
         spot = [p[0]];
-        ctx.strokeStyle = '#13211b40';
+        ctx.strokeStyle = '#edf2f766';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(X(p[0]), T);

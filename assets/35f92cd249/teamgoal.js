@@ -128,6 +128,24 @@ function playClips() {
 list();
 if (clips.length && !open) show(0, false);
 
+// ---------- The clips of the goalkeeper alone (public page) ----------
+const clip = $('clip');
+if (clip)
+  for (const b of document.querySelectorAll('.reellist button'))
+    b.onclick = () => {
+      for (const o of document.querySelectorAll('.reellist button')) o.setAttribute('aria-pressed', String(o === b));
+      const title = b.querySelector('b').textContent;
+      clip.poster = b.dataset.poster;
+      clip.src = b.dataset.src;
+      clip.setAttribute('aria-label', title);
+      $('clipSaid').innerHTML =
+        `<b>${esc(title)}</b> ${esc(b.querySelector('small').textContent)}, minute ${esc(b.querySelector('i').textContent.replace("'", ''))}`;
+      $('clipMap').href = b.dataset.map;
+      clip.play().catch(() => {});
+      // On a phone the player is above the list and may be out of sight.
+      if (clip.getBoundingClientRect().top < 0) clip.scrollIntoView({ block: 'center' });
+    };
+
 // ---------- Where you stood in goal ----------
 const stood = season.games.filter((g) => g.stood && g.clips);
 if (stood.length) {
