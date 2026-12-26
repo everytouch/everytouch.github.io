@@ -11764,3 +11764,209 @@ kbd {
     margin-left: auto;
   }
 }
+
+/* Your progress: one chart, the best kicks, and every kick in a table. */
+.yourprogress .panel + .panel,
+.yourprogress .trialnote {
+  margin-top: 14px;
+}
+.yourprogress .explain {
+  margin-top: 26px;
+}
+.yourprogress .explain > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nokicks {
+  display: grid;
+  gap: 8px;
+  padding: 22px 18px;
+}
+.nokicks .kickopen {
+  align-items: center;
+  margin-top: 6px;
+}
+.nokicks .note:empty {
+  display: none;
+}
+.trialnote {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0 0 14px;
+  color: var(--soft);
+}
+.yourprogress .trialnote {
+  margin-top: 0;
+}
+.trialnote b {
+  color: var(--ink);
+}
+.yourprogress .verdict {
+  max-width: 78ch;
+}
+.yourprogress .chart {
+  width: calc(100% - 36px);
+  height: 300px;
+  margin: 0 18px;
+}
+.yourprogress .linekey {
+  padding-top: 8px;
+  padding-bottom: 0;
+}
+.yourprogress .linekey i {
+  background-color: transparent;
+}
+.linekey .one {
+  background-image: radial-gradient(circle at 13px 6px, var(--accent) 3.6px, transparent 4.2px);
+}
+.linekey .usual {
+  background-image: linear-gradient(transparent 4.5px, var(--ink) 0 7.5px, transparent 0);
+}
+.yourprogress .linekey .half {
+  background-color: #edf2f726;
+  border-radius: 2px;
+}
+.linekey .book {
+  background-image: repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 0 9px);
+  background-size: 100% 2px;
+}
+.yourprogress .tipline {
+  padding: 6px 18px 12px;
+}
+.yourprogress .data.kicks :is(td, th):nth-child(n + 2) {
+  text-align: right;
+  white-space: nowrap;
+}
+.data.kicks tbody th {
+  min-width: 110px;
+}
+.kickkeep.drawn > :is(label, #keep) {
+  display: none;
+}
+.data.kicks.nothrow :is(td, th):nth-child(8) {
+  display: none;
+}
+.allkicks:has(> [hidden]) {
+  display: none;
+}
+.allkicks {
+  padding: 10px 14px 0;
+}
+.yourprogress .does {
+  white-space: nowrap;
+}
+.yourprogress .does button + button {
+  margin-left: 14px;
+}
+.kickfiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 18px 4px;
+}
+#files .note {
+  padding: 4px 18px 0;
+}
+#files .note:last-child {
+  padding-bottom: 14px;
+}
+#files .note:has(> #fileSays:empty) {
+  display: none;
+}
+.hiddenFile:focus-visible + .button,
+.kickfiles label:has(+ :focus-visible),
+.nokicks label:has(+ :focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.nokicks label.textlink {
+  cursor: pointer;
+}
+
+/* The picture of a kick, in a window of its own. */
+.cardbox {
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--edge-line);
+  border-radius: 8px;
+}
+.cardbox[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  height: fit-content;
+}
+.cardbox::backdrop {
+  background: #0a1018c0;
+}
+.cardbox > header {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.cardbox h2 {
+  font-size: var(--t18);
+}
+#cardPic {
+  display: block;
+  width: auto;
+  height: min(560px, calc(100dvh - 110px));
+  max-width: 100%;
+  margin: 18px;
+  border-radius: 4px;
+}
+.cardset {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 14px;
+  padding: 18px 18px 18px 0;
+}
+.cardset .note:empty {
+  display: none;
+}
+.cardgo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.kickkeep input[type='date'] {
+  min-height: 34px;
+  padding: 4px 9px;
+  font: inherit;
+  color: var(--ink);
+  color-scheme: dark;
+  background: var(--raise);
+  border: 1px solid var(--edge-line);
+  border-radius: 5px;
+}
+@media (max-width: 700px) {
+  .yourprogress .explain > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .yourprogress .chart {
+    width: calc(100% - 16px);
+    height: 260px;
+    margin: 0 8px;
+  }
+  .cardbox[open] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #cardPic {
+    height: auto;
+    max-height: 56dvh;
+    margin: 14px auto 0;
+  }
+  .cardset {
+    padding: 14px 18px 18px;
+  }
+}

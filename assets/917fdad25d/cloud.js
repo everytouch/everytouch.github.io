@@ -6,7 +6,7 @@ const SOFT = '#a3b3c2',
   DOT = '#4fd39a',
   PICK = '#ffd83d'; // yellow means chosen, and here that is the visitor's own kick
 /** A cloud of dots that can be pointed at. put(w, h) gives [{ x, y, k }] and paints everything behind them. */
-export function cloud(id, tip, all, put, say, top) {
+export function cloud(id, tip, all, put, say, top, strong = 0.55) {
   let near = null,
     dots = [];
   const canvas = $(id),
@@ -14,7 +14,7 @@ export function cloud(id, tip, all, put, say, top) {
       ctx.font = '500 12.5px Archivo, Arial, sans-serif';
       dots = put(ctx, w, h);
       const r = w < 420 ? 2.6 : 3.4;
-      ctx.globalAlpha = 0.55;
+      ctx.globalAlpha = strong;
       ctx.fillStyle = DOT;
       for (const d of dots) {
         ctx.beginPath();

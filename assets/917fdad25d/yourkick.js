@@ -1,17 +1,18 @@
 // Your kick: measures a kick or a throw from a visitor's own film. The film is read here, picture by picture, and never leaves the device.
 import { $, getJSON } from './site.js';
-import { esc } from './views.js';
 import { change, centre, flight, follow, light, middle, restless, rounds } from './balltrack.js';
 import { BALL, TURN, magnus, spinFor } from './physics.js';
 import { KINDS, measure, model, slowed, tidy } from './kickfit.js';
 import { dragCloud } from './cloud.js';
-import { save as download, toCSV } from './csv.js';
+import { save as download } from './csv.js';
+import { dayOf, filmedOn } from './filmday.js';
+import { openCard } from './kickcard.js';
+import { MOST, copyOf, load, markOf, store, tidyKick } from './kicklog.js';
 
 const film = $('film'),
   over = $('over'),
   ctx = over.getContext('2d'),
-  MOST = 1920, // pixels across that are looked at
-  KEEP = 'every-touch-kicks',
+  ACROSS = 1920, // pixels across that are looked at, at most
   near = (n, d = 0) => n.toFixed(d),
   nb = '\u00a0',
   kmh = (v) => v * 3.6,
@@ -137,7 +138,7 @@ async function open(src, name, example = null) {
     said('This browser cannot play that file. Safari plays the films an iPhone makes. Everywhere else, MP4 works.');
     return false;
   }
-  const small = Math.min(1, MOST / Math.max(film.videoWidth, film.videoHeight)),
+  const small = Math.min(1, ACROSS / Math.max(film.videoWidth, film.videoHeight)),
     fps = example?.hz ?? (await rate());
   S = {
     name,
@@ -172,6 +173,8 @@ $('filmFile').onchange = $('filmAgain').onchange = (e) => {
     const old = address;
     address = URL.createObjectURL(f);
     open(address, f.name);
+    $('kickName').value = '';
+    filmedOn(f).then((d) => ($('kickDay').value = d));
     if (old) URL.revokeObjectURL(old);
   }
   e.target.value = '';
@@ -434,6 +437,7 @@ async function tell() {
     turn = turning(),
     data = await pros;
   $('result').hidden = $('more').hidden = !A;
+  $('keeping').classList.toggle('drawn', !!S.example); // the example is nobody's kick, so it does not go between the visitor's own
   $('kindKick').checked = kick;
   $('kindThrow').checked = !kick;
   $('dotCount').textContent =
@@ -847,6 +851,8 @@ $('tryIt').onclick = async () => {
   const about = await getJSON('data/physics/example-kick.json').catch(() => null),
     src = new URL('data/physics/example-kick.mp4', import.meta.url).href;
   if (!about || !(await open(src, 'The example', about))) return;
+  $('kickName').value = '';
+  $('kickDay').value = dayOf(new Date());
   S.marks = about.marks;
   S.length = about.length;
   $('what').value = 'marks';
@@ -858,100 +864,64 @@ $('tryIt').onclick = async () => {
   if (S?.example === about) await track(...about.ball);
 };
 
-/* ---------- The kicks that were kept ---------- */
-const clean = (l) =>
-  Array.isArray(l)
-    ? l.filter((k) => k && typeof k.name === 'string' && k.is && KINDS[k.kind] && Array.isArray(k.dots)).slice(0, 60)
-    : [];
-let kept = [];
-try {
-  kept = clean(JSON.parse(localStorage.getItem(KEEP) ?? '[]'));
-} catch {
-  /* nothing kept yet */
-}
-function store() {
-  try {
-    localStorage.setItem(KEEP, JSON.stringify(kept));
-    return true;
-  } catch {
-    return false;
-  }
-}
-const pair = (k, key) => (Array.isArray(k.is[key]) && k.is[key].every(Number.isFinite) ? k.is[key] : null);
-function list() {
-  $('kept').hidden = !kept.length;
-  const cell = (p, d, by = 1) => (p ? plus(p, d, by) : '–');
-  $('keptRows').innerHTML = kept
-    .map(
-      (k, i) =>
-        `<tr><th scope="row">${esc(k.name)}</th><td>${KINDS[k.kind].name}</td><td>${cell(pair(k, 'speed'), 1, 3.6)}</td><td>${cell(pair(k, 'up'), 0)}</td><td>${cell(pair(k, 'spin'), 1)}</td><td>${cell(pair(k, 'lift'), 2)}</td><td>${cell(pair(k, 'cd'), 2)}</td><td>${cell(pair(k, 'g'), 2)}</td><td><button type="button" class="textlink" data-drop="${i}" aria-label="Delete ${esc(k.name)}">Delete</button></td></tr>`,
-    )
-    .join('');
-  const g = kept
-    .map((k) => pair(k, 'g')?.[0])
-    .filter(Boolean)
-    .sort((a, b) => a - b);
-  $('together').textContent =
-    g.length > 2
-      ? `Your ${g.length} throws together put gravity at ${near(g.length % 2 ? g[g.length >> 1] : (g[g.length / 2 - 1] + g[g.length / 2]) / 2, 2)}${nb}m/s², from ${near(g[0], 2)} to ${near(g.at(-1), 2)}.`
-      : 'Kept in this browser only.';
-}
-$('keep').onclick = () => {
-  const { is, miss, n, time } = S.answer,
+/* ---------- Keeping a kick, and a picture of it ---------- */
+/** Everything about this kick that is worth keeping. The film is not. */
+function measured() {
+  const { is, miss, n, time, q, path } = S.answer,
     turn = turning(),
-    round = (p) => p.map((v) => Number(v.toFixed(4)));
-  kept.push({
-    name: $('kickName').value.trim().slice(0, 60) || `${KINDS[S.kind].name} ${kept.length + 1}`,
+    round = (l, d = 4) => l.map((v) => Number(v.toFixed(d))),
+    other = S.kind === 'kick' ? 'My kick' : 'My throw';
+  return tidyKick({
+    name: $('kickName').value.trim() || (S.example ? 'The example kick' : other),
     kind: S.kind,
-    when: new Date().toISOString().slice(0, 10),
+    when: $('kickDay').value || dayOf(new Date()),
     is: Object.fromEntries([...Object.entries(is), ...(turn ? [['spin', turn]] : [])].map(([k, v]) => [k, round(v)])),
     miss: Number(miss.toFixed(4)),
     n,
     time: Number(time.toFixed(3)),
-    dots: S.answer.path.map((p) => p.map((v) => Number(v.toFixed(4)))),
+    q: round(q, 5),
+    drawn: !!S.example,
+    dots: path.map((p) => round(p)),
   });
-  $('kickName').value = '';
-  $('keepSays').textContent = store()
-    ? 'Kept.'
-    : 'This browser does not let the page keep anything, so save the table before you leave.';
-  list();
-};
-$('keptRows').onclick = (e) => {
-  const i = e.target.dataset.drop;
-  if (i === undefined) return;
-  kept.splice(Number(i), 1);
-  store();
-  list();
-};
-$('table').onclick = () => {
-  const cols = [
-    ['speed', 'Speed (m/s)'],
-    ['up', 'Angle (degrees)'],
-    ['spin', 'Spin (turns/s)'],
-    ['lift', 'Lift number'],
-    ['cd', 'Drag number'],
-    ['g', 'Gravity (m/s2)'],
-    ['far', 'Carry, estimated (m)'],
-  ];
-  download(
-    'my kicks.csv',
-    toCSV([
-      ['Name', 'What', 'Date', ...cols.flatMap(([, c]) => [c, 'plus or minus']), 'Usual miss (m)', 'Dots', 'Seconds'],
-      ...kept.map((k) => [
-        k.name,
-        KINDS[k.kind].name,
-        k.when,
-        ...cols.flatMap(([c]) => pair(k, c) ?? [null, null]),
-        k.miss,
-        k.n,
-        k.time,
-      ]),
-    ]),
+}
+$('keep').onclick = () => {
+  const list = load(),
+    kick = measured(),
+    same = kick && list.findIndex((k) => markOf(k) === markOf(kick));
+  if (!kick || S.example) return;
+  if (!$('kickName').value.trim())
+    kick.name = `${kick.name.slice(3, 4).toUpperCase()}${kick.name.slice(4)} ${list.length + 1}`;
+  let words = 'Kept.';
+  if (same >= 0) {
+    // Kept once already: a new name, or a spin that was marked later, goes into the same one.
+    if (!$('kickName').value.trim()) kick.name = list[same].name;
+    list[same] = kick;
+    words = 'Kept, in place of the one from before.';
+  } else if (list.length >= MOST)
+    return keepSays(`${MOST} kicks are kept, and that is all that fits. Delete one first.`);
+  else list.push(kick);
+  if (store(list)) return keepSays(words);
+  keepSays(
+    'This browser does not let the page keep anything. The kick is saved as a file instead: open it on the Your progress page.',
+    false,
   );
+  download(`${kick.name}.json`, copyOf([kick], kick.when), 'application/json');
 };
-$('dotsTable').onclick = () =>
-  download(
-    'dots of my kicks.csv',
-    toCSV([['Name', 'Seconds', 'Along (m)', 'Height (m)'], ...kept.flatMap((k) => k.dots.map((d) => [k.name, ...d]))]),
-  );
-list();
+function keepSays(words, link = true) {
+  $('keepSays').textContent = words;
+  $('keepLink').hidden = !link;
+}
+for (const id of ['kickName', 'kickDay']) $(id).oninput = () => keepSays('', false);
+$('makePic').onclick = async () => {
+  if (playing) {
+    pause();
+    await show(S.k);
+  }
+  const p = await pros,
+    k = measured();
+  if (!k) return;
+  openCard(k, {
+    pros: p && { speed: p.sum.speed, n: p.all.length },
+    film: { picture: film, path: S.answer.drawn, dots: S.dots.map((d) => [d.x, d.y]), W: S.W, H: S.H },
+  });
+};

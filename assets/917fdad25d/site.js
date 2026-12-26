@@ -316,6 +316,7 @@ const PLACES = [
   ['Player stats', '/players/', 'rankings top scorers assists'],
   ['Free kick lab', '/physics-lab/free-kick/', 'physics magnus bend curve ball spin'],
   ['Measure your own kick', '/physics-lab/your-kick/', 'physics phone video film speed spin gravity throw slow motion'],
+  ['Your progress', '/physics-lab/progress/', 'my kicks season faster over time improve kept'],
   ['Sprint lab', '/physics-lab/sprint/', 'physics speed fastest acceleration'],
   ['Who controls the space', '/physics-lab/space/', 'physics pitch control'],
   ['On this day', '/on-this-day/', 'history today'],
