@@ -10669,6 +10669,102 @@ kbd {
   }
 }
 
+/* ---------- The goal and the pitch on the Goalkeeper pages: light lines, because these get printed ---------- */
+.gk {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gk path {
+  fill: none;
+}
+.gk .net {
+  stroke: var(--rule);
+  stroke-width: 0.015;
+}
+.gk .thirds {
+  stroke: var(--quiet);
+  stroke-width: 0.02;
+  stroke-dasharray: 0.09 0.07;
+}
+.gk .grass {
+  stroke: var(--edge-line);
+  stroke-width: 0.03;
+}
+.gk .posts {
+  stroke: var(--ink);
+  stroke-width: 0.1;
+  stroke-linejoin: round;
+}
+.gk .ink {
+  stroke: #b9c4bd;
+  stroke-width: 0.35;
+}
+.gk .pen {
+  fill: #b9c4bd;
+}
+.gk .mouth {
+  stroke: var(--ink);
+  stroke-width: 0.9;
+}
+.goalsheet .dots {
+  stroke-width: 0.045;
+}
+.halfsheet .dots {
+  stroke-width: 0.4;
+}
+.gk .kept {
+  fill: rgb(255 255 255 / 0.7);
+  stroke: var(--accent);
+}
+.gk .in {
+  fill: var(--loss);
+  stroke: #fff;
+}
+.gk [data-n] {
+  cursor: pointer;
+}
+.gk .on {
+  fill: var(--pick);
+  stroke: var(--ink);
+}
+.flights path {
+  stroke: var(--accent);
+  stroke-width: 0.35;
+  opacity: 0.5;
+}
+.flights circle {
+  fill: var(--accent);
+}
+.flights .lost path {
+  stroke: var(--loss);
+  stroke-dasharray: 1.4 1;
+}
+.flights .lost circle {
+  fill: #fff;
+  stroke: var(--loss);
+  stroke-width: 0.4;
+}
+.gk .hand {
+  fill: none;
+  stroke: var(--focus);
+  stroke-width: 0.5;
+}
+.goalsheet .hand {
+  stroke-width: 0.05;
+}
+.gksides {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 4px 4%;
+  color: var(--soft);
+  font-size: var(--t13);
+}
+.fourways li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 /* On paper: the report and nothing else */
 .keeper {
   grid-column: 1 / -1;

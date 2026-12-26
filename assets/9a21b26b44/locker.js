@@ -4,10 +4,10 @@ import { wear } from './clubs.js';
 const NAME = 'everytouch',
   open = () =>
     new Promise((done, fail) => {
-      const r = indexedDB.open(NAME, 1);
+      const r = indexedDB.open(NAME, 2); // 2 since the goalkeeper's games. What was kept before stays.
       r.onupgradeneeded = () => {
-        r.result.createObjectStore('matches', { keyPath: 'id' });
-        r.result.createObjectStore('tags', { keyPath: 'id' });
+        for (const kind of ['matches', 'tags', 'goalkeeper'])
+          if (!r.result.objectStoreNames.contains(kind)) r.result.createObjectStore(kind, { keyPath: 'id' });
       };
       r.onsuccess = () => done(r.result);
       r.onerror = () => fail(r.error);
@@ -30,7 +30,7 @@ async function run(store, mode, act) {
 export const isMine = (id) => /^m[a-z0-9]{8}$/.test(id ?? '');
 export const newId = () =>
   `m${Array.from(crypto.getRandomValues(new Uint8Array(8)), (n) => (n % 36).toString(36)).join('')}`;
-/** kind 'matches' holds finished matches { id, saved, file }; 'tags' holds matches still being tagged { id, saved, desk }. */
+/** kind 'matches' holds finished matches { id, saved, file }; 'tags' holds matches still being tagged { id, saved, desk }, 'goalkeeper' holds a goalkeeper's games { id, saved, game }. */
 export const put = (kind, record) => run(kind, 'readwrite', (s) => s.put({ ...record, saved: Date.now() }));
 export const get = (kind, id) => run(kind, 'readonly', (s) => s.get(id));
 export const all = (kind) => run(kind, 'readonly', (s) => s.getAll());

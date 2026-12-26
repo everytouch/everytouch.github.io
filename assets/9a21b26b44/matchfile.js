@@ -312,8 +312,8 @@ export function assemble({ home, away, colors, date, competition, rows, squad, e
 }
 
 // ---------- A table: one action a row ----------
-/** Reads comma, semicolon or tab separated text, with quotes. */
-export function parseTable(text) {
+/** Reads comma, semicolon or tab separated text, with quotes. least: how many rows there have to be, the names of the columns included. */
+export function parseTable(text, least = 11) {
   text = text.replace(/^\ufeff/, '');
   const first = text.slice(0, text.search(/[\r\n]|$/)),
     split = [',', ';', '\t'].map((c) => [c, first.split(c).length]).sort((a, b) => b[1] - a[1])[0][0],
@@ -354,7 +354,7 @@ export function parseTable(text) {
   if (split === ';')
     for (const r of rows.slice(1))
       for (const [i, v] of r.entries()) if (/^-?\d+,\d+$/.test(v)) r[i] = v.replace(',', '.');
-  if (rows.length < 11) stop('This table has fewer than 10 rows, so there is no match in it.');
+  if (rows.length < least) stop('This table has fewer than 10 rows, so there is no match in it.');
   if (rows[0].length < 5)
     stop('This table has fewer than 5 columns. It needs at least a time, a team, a player, an action and a place.');
   return { head: rows[0].map((h, i) => clean(h) || `Column ${i + 1}`), rows: rows.slice(1) };

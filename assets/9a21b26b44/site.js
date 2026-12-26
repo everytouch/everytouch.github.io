@@ -226,6 +226,7 @@ const PLACES = [
   ['Match reports', '/analysis/matches/', 'expected goals xg passing network analysis review'],
   ['Your own match', '/analysis/your-match/', 'upload import csv file data statsbomb wyscout load'],
   ['Tag a match by hand', '/analysis/tag/', 'tagging code video film record'],
+  ['Goalkeeper report', '/analysis/goalkeeper/', 'keeper goalie saves shots faced own game log save percentage'],
   ['Clips from your own film', '/analysis/matches/', 'video cut playlist sportscode hudl xml'],
   ['Your team, all matches together', '/analysis/your-team/', 'season club my team'],
   ['Replays', '/replays/', 'moving map watch goals highlights'],
