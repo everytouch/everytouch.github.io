@@ -10352,6 +10352,7 @@ main {
   #found th[scope='row'] a {
     display: inline-block;
     padding: 5px 12px 5px 0;
+    white-space: nowrap;
   }
   #found .fit i {
     display: none;
@@ -10360,9 +10361,16 @@ main {
     min-width: 0;
   }
   #found th[scope='row'] {
+    position: relative;
     min-width: 0;
-    padding-left: 8px;
+    padding-left: 40px;
     white-space: normal;
+  }
+  #found .star {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    translate: 0 -50%;
   }
   #found .rank {
     display: none;

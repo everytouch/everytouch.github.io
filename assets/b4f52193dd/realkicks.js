@@ -1,7 +1,7 @@
 // Real kicks from tracked games, next to what the Physics Lab's three forces say about the same launch.
 import { $, getJSON, param, setParams } from './site.js';
 import { esc, joined } from './views.js';
-import { TURN, forces, kmh, spinFor, step } from './physics.js';
+import { TURN, axisOf, forces, kmh, spinFor, step } from './physics.js';
 import { along, createView, room } from './labview.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
   size = (v) => Math.hypot(...v),
@@ -67,7 +67,7 @@ const scene = () => {
   };
 };
 const air = () => ({ g: 9.8, rho: kick.rho, cd: kick.q[8], cl: Math.hypot(kick.q[6], kick.q[7]) }),
-  axis = () => [kick.q[6], 0, kick.q[7]];
+  axis = () => axisOf(kick.q);
 const views = [
   ['high', 'side'],
   ['wide', 'above'],

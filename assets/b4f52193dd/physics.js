@@ -39,6 +39,11 @@ export const spinFor = (cl, rho = AIR) =>
   cl >= CL_MAX * 0.995 ? null : (-Math.log(1 - cl / CL_MAX) * VISCOSITY) / (2.39e-5 * 2 * BALL.r ** 2 * rho);
 
 const size = (a) => Math.hypot(a[0], a[1], a[2]);
+/** The spin axis of a measured kick, from the numbers in kicks.json: backspin turns around a level line at right angles to the way the ball leaves, sidespin around an upright one. engine/flights.mjs fits the kicks this way. */
+export const axisOf = ([, , , vx, vy, , up, side]) => {
+  const run = Math.hypot(vx, vy) || 1;
+  return [(vy / run) * up, (-vx / run) * up, side];
+};
 export const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 /** The three forces on a flying ball, in newtons. `on` switches each of them: { gravity, drag, magnus }. A lift coefficient `cl` in the air replaces the one worked out from the spin. */
 export function forces(v, w, { g = G, rho = AIR, cd = CD, cl } = {}, on = {}) {
