@@ -3,6 +3,7 @@ import { $, getJSON, param, setParams } from './site.js';
 import { esc, joined } from './views.js';
 import { TURN, axisOf, forces, kmh, spinFor, step } from './physics.js';
 import { along, createView, room } from './labview.js';
+import { cloud, dragCloud, INK, rule, text } from './cloud.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
   size = (v) => Math.hypot(...v),
   data = await getJSON('data/physics/kicks.json').catch(() => null);
@@ -163,75 +164,10 @@ const asked = Number(param('kick'));
 open(Number.isInteger(asked) && data.shown[asked] ? asked : 0);
 
 /* ---------- All the kicks together ---------- */
-const INK = '#edf2f7',
-  SOFT = '#a3b3c2',
-  DOT = '#4fd39a';
-/** A cloud of dots that can be pointed at. put(w, h) gives [{ x, y, k }] and paints everything behind them. */
-function cloud(id, tip, put, say) {
-  let near = null,
-    dots = [];
-  const canvas = $(id),
-    view = createView(canvas, (ctx, w, h) => {
-      ctx.font = '500 12.5px Archivo, Arial, sans-serif';
-      dots = put(ctx, w, h);
-      const r = w < 420 ? 2.6 : 3.4;
-      ctx.globalAlpha = 0.55;
-      ctx.fillStyle = DOT;
-      for (const d of dots) {
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, r, 0, 7);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      const d = dots.find((q) => q.k === near);
-      if (d) {
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, r + 1.5, 0, 7);
-        ctx.fillStyle = DOT;
-        ctx.fill();
-        ctx.strokeStyle = INK;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      }
-      $(tip).textContent = d ? say(data.all[d.k]) : 'Point at a dot to read it.';
-    });
-  canvas.onpointermove = canvas.onpointerdown = (e) => {
-    let best = null,
-      least = 26;
-    for (const d of dots) {
-      const far = Math.hypot(d.x - e.offsetX, d.y - e.offsetY);
-      if (far < least) {
-        least = far;
-        best = d.k;
-      }
-    }
-    if (best !== near) {
-      near = best;
-      view.draw();
-    }
-  };
-  canvas.onpointerleave = () => {
-    near = null;
-    view.draw();
-  };
-}
-const text = (ctx, s, x, y, align = 'center', color = SOFT) => {
-    ctx.fillStyle = color;
-    ctx.textAlign = align;
-    ctx.fillText(s, x, y);
-    ctx.textAlign = 'left';
-  },
-  rule = (ctx, x, y, u, v, color = '#2a3848', wide = 1) => {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = wide;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(u, v);
-    ctx.stroke();
-  };
 cloud(
   'gravityDots',
   'gravityTip',
+  data.all,
   (ctx, w, h) => {
     const lo = 7,
       hi = 13,
@@ -270,30 +206,4 @@ cloud(
   },
   ([lift, cd, g]) => `This kick points to ${g.toFixed(2)}\u00a0m/s².`,
 );
-cloud(
-  'dragDots',
-  'dragTip',
-  (ctx, w, h) => {
-    const L = 40,
-      X = (l) => L + (l / 0.42) * (w - L - 14),
-      Y = (c) => h - 40 - (c / 0.45) * (h - 62),
-      [a, b] = data.sum.drag;
-    for (let c = 0; c <= 0.4001; c += 0.1) {
-      rule(ctx, L, Y(c), w - 14, Y(c), c ? '#2a3848' : '#4a5d70');
-      text(ctx, c ? c.toFixed(1) : '0', L - 8, Y(c) + 4, 'right');
-    }
-    for (let l = 0; l <= 0.4001; l += 0.1) text(ctx, l ? l.toFixed(1) : '0', X(l), h - 22);
-    text(ctx, 'Push from the spin (lift number)', (L + w - 14) / 2, h - 3);
-    text(ctx, 'Drag number', 2, 13, 'left');
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i <= 40; i++) {
-      const l = (i / 40) * 0.4;
-      i ? ctx.lineTo(X(l), Y(a + b * l * l)) : ctx.moveTo(X(l), Y(a));
-    }
-    ctx.stroke();
-    return data.all.map(([l, c], k) => ({ k, x: X(l), y: Y(c) }));
-  },
-  ([lift, cd]) => `Lift number ${lift.toFixed(2)}, drag number ${cd.toFixed(2)}.`,
-);
+dragCloud('dragDots', 'dragTip', data);

@@ -117,7 +117,7 @@ export const KINDS = {
 };
 /** How far off each thing we have to trust could be. The page says these out loud. */
 export const DOUBT = {
-  click: 1.5, // pixels, at each end of the marked length
+  click: 1.5, // pixels, at each end of the marked length, unless the page says the picture was shown smaller
   tape: 0.01, // of the length typed in
   turn: 3, // degrees toward or away from the camera, when nobody says where the ball came down
   told: 1, // the same, when they do
@@ -126,18 +126,19 @@ export const DOUBT = {
 };
 const RAD = Math.PI / 180;
 /**
- * Pixels to meters. The ball flies in an upright plane; the camera stands `far` meters from the place where the marks are.
+ * Pixels to meters and back. The ball flies in an upright plane; the camera stands `far` meters from the place where the marks are.
  * set: { a, b: the ends of the known length in pixels, length, upright, far, w, h, turn, lean }.
- * turn: degrees the ball comes toward the camera. lean: degrees the phone looks up. Gives [distance along the flight, height above the ground].
+ * turn: degrees the ball comes toward the camera. lean: degrees the phone looks up. first, last: two places of the flight in pixels.
+ * meters(point) gives [distance along the flight, height above the lower mark]; pixels([distance, height]) goes the other way.
  */
-export function toMeters(points, set) {
+export function lens(set, first, last) {
   const { a, b, length, upright, far, w, h, turn = 0, lean = 0 } = set,
     d = [b[0] - a[0], b[1] - a[1]],
     long = Math.hypot(...d);
   let ex = upright ? [-d[1] / long, d[0] / long] : [d[0] / long, d[1] / long];
   if (ex[0] < 0) ex = ex.map((c) => -c);
   const ez = [ex[1], -ex[0]], // up is up in the picture
-    [cl, sl, tt] = [Math.cos(lean * RAD), Math.sin(lean * RAD), Math.tan(turn * RAD)];
+    [cl, sl, tt, ct] = [Math.cos(lean * RAD), Math.sin(lean * RAD), Math.tan(turn * RAD), Math.cos(turn * RAD)];
   let f = (long / length) * far;
   const ray = ([x, y]) => {
       const X = x - w / 2,
@@ -153,14 +154,79 @@ export function toMeters(points, set) {
     f *= Math.hypot(p[0] - q[0], p[1] - q[1]) / length;
   }
   const ground = Math.min(flat(a)[1], flat(b)[1]),
-    x0 = flat(points[0])[0],
-    way = flat(points.at(-1))[0] >= x0 ? 1 : -1;
-  return points.map((p) => {
-    const [u, v] = ray(p),
-      x = (u * (far + way * x0 * tt)) / (1 + way * u * tt),
-      deep = far - way * (x - x0) * tt;
-    return [(way * (x - x0)) / Math.cos(turn * RAD), v * deep - ground];
-  });
+    x0 = flat(first)[0],
+    way = flat(last)[0] >= x0 ? 1 : -1;
+  return {
+    meters(p) {
+      const [u, v] = ray(p),
+        x = (u * (far + way * x0 * tt)) / (1 + way * u * tt),
+        deep = far - way * (x - x0) * tt;
+      return [(way * (x - x0)) / ct, v * deep - ground];
+    },
+    pixels([along, high]) {
+      const x = x0 + way * along * ct,
+        deep = far - way * (x - x0) * tt,
+        s = (high + ground) / deep,
+        v = (s * cl - sl) / (cl + s * sl),
+        u = (x / deep) * (cl - v * sl);
+      return [w / 2 + f * (u * ex[0] + v * ez[0]), h / 2 + f * (u * ex[1] + v * ez[1])];
+    },
+  };
+}
+/**
+ * Slow motion often reaches a computer as an ordinary film that plays 2, 4 or 8 times slower than life. Then gravity looks far too weak, more than the strongest
+ * spin could explain. Gives how many times slower the film most likely is, or null when nothing looks wrong. points, set: as in measure().
+ */
+export function slowed(points, set) {
+  const eye = lens(set, points[0].slice(1), points.at(-1).slice(1)),
+    t0 = points[0][0],
+    l = points.map(([t, ...p]) => [t - t0, ...eye.meters(p)]),
+    curve = (k) => {
+      const S = [0, 1, 2, 3, 4].map((n) => l.reduce((s, p) => s + p[0] ** n, 0)),
+        b = [0, 1, 2].map((n) => l.reduce((s, p) => s + p[k] * p[0] ** n, 0));
+      return solve(
+        [0, 1, 2].map((i) => [S[i], S[i + 1], S[i + 2]]),
+        b,
+      );
+    },
+    [, vy] = curve(1),
+    [, vz, half] = curve(2),
+    T = l.at(-1)[0],
+    v2 = vy ** 2 + (vz + half * T) ** 2,
+    // The lift number this film would need if it were k times slower than life.
+    need = (k) => (G + 2 * half * k * k) / (((0.5 * AIR * AREA) / BALL.m) * v2 * k * k);
+  if (need(1) < 0.55) return null;
+  return [2, 4, 8].find((k) => Math.abs(need(k)) < 0.42) ?? null;
+}
+/** Leaves out the few dots that lie far from the smooth path of the others, such as one that landed on a shoe. Keeps at least nine in ten. */
+export function tidy(points, r) {
+  const n = 7,
+    off = points.map((p, i) => {
+      const a = Math.max(0, Math.min(points.length - 2 * n - 1, i - n)),
+        near = points.slice(a, a + 2 * n + 1).filter((q) => q !== p);
+      if (near.length < 6) return 0;
+      const mid = near.reduce((s, q) => s + q[0], 0) / near.length;
+      return Math.hypot(
+        ...[1, 2].map((k) => {
+          const S = [0, 1, 2, 3, 4].map((e) => near.reduce((s, q) => s + (q[0] - mid) ** e, 0)),
+            c = solve(
+              [0, 1, 2].map((e) => [S[e], S[e + 1], S[e + 2]]),
+              [0, 1, 2].map((e) => near.reduce((s, q) => s + q[k] * (q[0] - mid) ** e, 0)),
+            ),
+            t = p[0] - mid;
+          return p[k] - c[0] - c[1] * t - c[2] * t * t;
+        }),
+      );
+    }),
+    usual = [...off].sort((a, b) => a - b)[off.length >> 1],
+    limit = Math.max(6 * usual, 0.3 * r),
+    out = off
+      .map((d, i) => [d, i])
+      .filter(([d]) => d > limit)
+      .sort((a, b) => b[0] - a[0])
+      .slice(0, Math.floor(points.length / 10))
+      .map(([, i]) => i);
+  return points.filter((_, i) => !out.includes(i));
 }
 /** A first guess from the first few places. */
 function guess(path, times, kind) {
@@ -200,7 +266,7 @@ const LOOK = {
 };
 /**
  * The whole answer for one film. points: [[seconds, x, y] …] in real seconds and pixels.
- * Gives { q, miss, n, time, path, line, is: { speed: [value, plus or minus], … }, why: { g: [[reason, plus or minus] …] } }.
+ * Gives { q, miss, n, time, path, line, drawn, is: { speed: [value, plus or minus], … }, why: { g: [[reason, plus or minus] …] } }.
  */
 export function measure({ points, set, kind, rho = AIR, open = false }) {
   const t0 = points[0][0],
@@ -209,10 +275,11 @@ export function measure({ points, set, kind, rho = AIR, open = false }) {
     { cd } = KINDS[kind],
     free = open ? [...KINDS.kick.free, 9] : KINDS[kind].free;
   const run = (change = {}, drag = cd) => {
-    const path = toMeters(spots, { ...set, ...change }).map(([y, z]) => [0, y, z]),
+    const eye = lens({ ...set, ...change }, spots[0], spots.at(-1)),
+      path = spots.map((p) => [0, ...eye.meters(p)]),
       start = guess(path, times, kind);
     start[8] = drag;
-    return { path, ...fit(path, times, start, free, rho) };
+    return { eye, path, ...fit(path, times, start, free, rho) };
   };
   const best = run(),
     n = points.length,
@@ -261,7 +328,7 @@ export function measure({ points, set, kind, rho = AIR, open = false }) {
     reasons.push([name, (k) => Math.abs(a[k] - b[k]) / 2]);
   };
   const long = Math.hypot(set.b[0] - set.a[0], set.b[1] - set.a[1]),
-    part = Math.hypot((DOUBT.click * Math.SQRT2) / long, DOUBT.tape),
+    part = Math.hypot(((set.click ?? DOUBT.click) * Math.SQRT2) / long, DOUBT.tape),
     turn = set.turn ?? 0,
     by = set.told ? DOUBT.told : DOUBT.turn;
   sway('The length you marked', run({ length: set.length * (1 + part) }), run({ length: set.length * (1 - part) }));
@@ -279,6 +346,7 @@ export function measure({ points, set, kind, rho = AIR, open = false }) {
     time: times.at(-1),
     path: best.path.map(([, y, z], i) => [times[i], y, z]),
     line: line.map((t, i) => [t, drawn[i * 3 + 1], drawn[i * 3 + 2]]),
+    drawn: line.map((_, i) => best.eye.pixels([drawn[i * 3 + 1], drawn[i * 3 + 2]])), // the same line, in the picture
     is,
     why,
   };

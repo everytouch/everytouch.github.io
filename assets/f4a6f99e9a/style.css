@@ -285,6 +285,12 @@ body {
   width: 22px;
   height: 22px;
   flex: none;
+  /* Here and not in icons.svg: Safari does not use the styles inside a file that icons are taken from. */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 #menu {
   display: none;
@@ -8176,6 +8182,19 @@ summary::-webkit-details-marker {
 .labparts span {
   color: var(--soft);
 }
+/* An odd last card fills its row, with the words beside the picture. */
+.labparts a:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 14px;
+}
+.labparts a:last-child:nth-child(odd) > :first-child {
+  grid-row: 1 / 3;
+}
+.labparts a:last-child:nth-child(odd) b {
+  align-self: end;
+}
 .labparts a:hover b {
   text-decoration: underline;
 }
@@ -8299,6 +8318,9 @@ summary::-webkit-details-marker {
   .labparts {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+  }
+  .labparts a:last-child:nth-child(odd) {
+    display: block;
   }
   .codeout #behind {
     height: 236px;
@@ -11405,4 +11427,340 @@ kbd {
 .cliplist li > a {
   padding: 4px 6px;
   margin-right: -6px;
+}
+
+/* Your kick: the film on the left, what to do with it on the right, the answer below both. */
+.kicklab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 14px;
+  align-items: start;
+}
+.kickleft {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.kicklab .filmbox {
+  justify-content: start;
+}
+.kicklab .nofilm {
+  min-height: 340px;
+  align-content: center;
+}
+.kicklab .nofilm h2 {
+  font-size: var(--t20);
+}
+.kickopen,
+.kickrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 12px;
+}
+.kickstage {
+  position: relative;
+  width: min(100%, calc(72vh * var(--shape, 1.7778)));
+  margin: 0 auto;
+  background: #000;
+}
+.kickstage video,
+.kickstage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.kickstage canvas.aim {
+  cursor: crosshair;
+  touch-action: none;
+}
+.kickstage canvas:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.kicklab .racebar .one {
+  min-width: 40px;
+  font-size: var(--t20);
+  line-height: 1;
+}
+.kicksaid {
+  padding: 0 18px 10px;
+}
+.kickguide {
+  padding: 16px 18px;
+}
+.kickguide h2 {
+  font-size: var(--t18);
+}
+.panel.kickguide > .note {
+  padding: 0;
+}
+.kickguide ol {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 14px;
+  padding-left: 20px;
+}
+.kicksteps > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.kicksteps .filmname {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 650;
+}
+.kicksteps label.textlink {
+  cursor: pointer;
+  white-space: nowrap;
+}
+.kicksteps header p:has(:focus-visible) label {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.kicksteps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: kick;
+}
+.kicksteps li {
+  counter-increment: kick;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  padding: 10px 18px;
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+}
+.kicksteps li::before {
+  content: counter(kick);
+  font-weight: 700;
+}
+.kicksteps li[data-is='open'] {
+  color: var(--ink);
+}
+.kicksteps li h3 {
+  font-size: var(--t16);
+}
+.kicksteps li > :not(h3) {
+  grid-column: 2;
+}
+.kicksteps li[data-is='done']::before {
+  color: var(--accent);
+  content: '✓' / 'Done';
+}
+.kicksteps .found {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--t14);
+}
+.kicksteps .found:not(:has(span:not(:empty))) {
+  display: none;
+}
+.kicksteps .body {
+  display: grid;
+  gap: 10px;
+  padding-top: 8px;
+  font-size: var(--t14);
+}
+.kicksteps label:not(.textlink),
+.kickkeep label {
+  display: grid;
+  gap: 3px;
+  color: var(--soft);
+  font-size: var(--t14);
+}
+.kicksteps input[type='number'] {
+  width: 92px;
+  min-height: 34px;
+  padding: 4px 9px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--raise);
+  border: 1px solid var(--edge-line);
+  border-radius: 5px;
+}
+.kicksteps details {
+  padding: 10px 18px 14px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--t14);
+}
+.kicksteps summary {
+  cursor: pointer;
+  color: var(--soft);
+}
+.kicksteps details > :not(summary) {
+  margin-top: 10px;
+}
+.kicksteps[inert] {
+  opacity: 0.55;
+}
+.closeups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.closeups canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--score);
+}
+.closeups figcaption {
+  display: grid;
+  min-height: 34px;
+  margin-top: 6px;
+  align-items: center;
+  text-align: center;
+  color: var(--soft);
+}
+.kickspin:empty {
+  display: none;
+}
+.kickspin {
+  color: var(--ink);
+  font-weight: 600;
+}
+.kickresult .readings.across {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+.kickresult .readings.across[data-n='4'] > div {
+  flex-basis: 40%;
+}
+.kickresult .readings.across > div {
+  flex: 1 1 30%;
+  min-width: 150px;
+  border: 0;
+  box-shadow:
+    -1px 0 0 var(--rule),
+    0 -1px 0 var(--rule);
+}
+.kicknotes {
+  display: grid;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--rule);
+}
+.kickmore {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
+}
+.kickmore > section {
+  padding: 14px 18px;
+}
+.kickmore > section + section {
+  border-left: 1px solid var(--rule);
+}
+.kickmore > section:first-child:has(+ [hidden]) {
+  grid-column: 1 / -1;
+}
+.kickmore h3 {
+  font-size: var(--t16);
+}
+.kickmore .chart {
+  width: 100%;
+  height: 260px;
+  margin-top: 8px;
+}
+.sure {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.sure li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  font-size: var(--t14);
+}
+.sure i {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+.sure b {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.sure em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.kickkeep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 12px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--rule);
+}
+.kickkeep .note {
+  align-self: center;
+}
+.kickmore .tipline {
+  padding: 6px 0 0;
+}
+.yourkick .explain {
+  margin-top: 26px;
+}
+#kept {
+  margin-top: 14px;
+}
+.yourkick .explain > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .kicklab {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+@media (max-width: 860px) {
+  .kicklab,
+  .kickmore,
+  .yourkick .explain > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kicklab .nofilm {
+    min-height: 0;
+  }
+  .kickstage {
+    width: min(100%, calc(54vh * var(--shape, 1.7778)));
+  }
+  .kickmore > section + section {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+}
+@media (max-width: 560px) {
+  .kickresult .readings.across > div {
+    flex-basis: 45%;
+    min-width: 0;
+  }
+  .kicklab .racebar {
+    flex-wrap: wrap;
+  }
+  .kicklab .racebar input {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .kicklab .racebar output {
+    margin-left: auto;
+  }
 }
